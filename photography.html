@@ -182,7 +182,6 @@
     padding: 36px calc(50vw - var(--thumb-w) / 2);
     overflow-x: auto;
     overflow-y: hidden;
-    scroll-snap-type: x mandatory;
     scrollbar-width: none;
     -ms-overflow-style: none;
     cursor: grab;
@@ -194,7 +193,6 @@
   }
   .photo-track.dragging {
     cursor: grabbing;
-    scroll-snap-type: none;
   }
 
   /* Uniform Compact Cards — Identical Size Across All Photos */
@@ -204,7 +202,6 @@
     position: relative;
     cursor: pointer;
     outline: none;
-    scroll-snap-align: center;
     /* Slide-in from right initial state */
     opacity: 0;
     transform: translate3d(64px, 0, 0);
@@ -479,17 +476,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 32px;
-      padding: calc(50dvh - 48vw) 16px calc(50dvh - 48vw);
+      gap: 24px;
+      padding: calc(50dvh - 31vw) 16px calc(50dvh - 31vw);
       overflow: visible;
-      scroll-snap-type: none;
       cursor: default;
     }
     .photo-card {
-      width: 76vw;
-      max-width: 360px;
-      scroll-snap-align: none;
-      transform: translate3d(0, 28px, 0);
+      width: 50vw;
+      max-width: 210px;
+      transform: translate3d(0, 24px, 0);
     }
     .photo-card.in-view {
       transform: translate3d(0, 0, 0);
@@ -982,8 +977,13 @@ const observer = new IntersectionObserver((entries) => {
 cards.forEach((card) => observer.observe(card));
 
 // =========================================================================
-// 2. STEPPED CENTER-LOCKED SCROLL (One Centered Photo Per Scroll Step)
+// 2. FLUID INERTIAL SCROLL + MAGNETIC CENTER SNAP (Desktop) & VERTICAL CENTER (Mobile)
 // =========================================================================
+let targetScrollLeft = 0;
+let currentScrollLeft = 0;
+let lerpRaf = null;
+let snapTimer = null;
+
 function setActiveCard(idx) {
   activeIndex = Math.max(0, Math.min(totalPhotos - 1, idx));
   for (let i = 0; i < cards.length; i++) {
@@ -992,20 +992,15 @@ function setActiveCard(idx) {
   galleryCounter.textContent = PHOTOS[activeIndex].num + ' / ' + totalStr;
 }
 
-function scrollToCard(idx, smooth = true) {
+function getCardCenterScrollLeft(idx) {
   const clamped = Math.max(0, Math.min(totalPhotos - 1, idx));
-  setActiveCard(clamped);
   const card = cards[clamped];
-  if (!card || isMobileMode()) return;
-  const targetLeft = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
-  track.scrollTo({
-    left: Math.max(0, targetLeft),
-    behavior: smooth ? 'smooth' : 'auto'
-  });
+  if (!card) return 0;
+  return Math.max(0, card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2);
 }
 
-function getClosestCardIndex() {
-  const trackCenter = track.scrollLeft + track.clientWidth / 2;
+function getClosestCardIndexAt(scrollPos) {
+  const trackCenter = scrollPos + track.clientWidth / 2;
   let closestIdx = 0;
   let minDist = Infinity;
   for (let i = 0; i < cards.length; i++) {
@@ -1035,18 +1030,53 @@ function getClosestMobileCardIndex() {
   return closestIdx;
 }
 
-// Keep active card synced whenever scroll moves (desktop horizontal + mobile vertical)
-let scrollSyncRaf = null;
-track.addEventListener('scroll', () => {
-  if (isMobileMode() || isWheelStepping) return;
-  if (!scrollSyncRaf) {
-    scrollSyncRaf = requestAnimationFrame(() => {
-      scrollSyncRaf = null;
-      setActiveCard(getClosestCardIndex());
-    });
+function runScrollLerp() {
+  const diff = targetScrollLeft - currentScrollLeft;
+  if (Math.abs(diff) < 0.4) {
+    currentScrollLeft = targetScrollLeft;
+    track.scrollLeft = currentScrollLeft;
+    setActiveCard(getClosestCardIndexAt(currentScrollLeft));
+    lerpRaf = null;
+    return;
   }
-}, { passive: true });
+  currentScrollLeft += diff * 0.14;
+  track.scrollLeft = currentScrollLeft;
+  setActiveCard(getClosestCardIndexAt(currentScrollLeft));
+  lerpRaf = requestAnimationFrame(runScrollLerp);
+}
 
+function startScrollLerp() {
+  if (!lerpRaf) {
+    currentScrollLeft = track.scrollLeft;
+    lerpRaf = requestAnimationFrame(runScrollLerp);
+  }
+}
+
+function scrollToCard(idx, smooth = true) {
+  const clamped = Math.max(0, Math.min(totalPhotos - 1, idx));
+  setActiveCard(clamped);
+  if (isMobileMode()) return;
+  const dest = getCardCenterScrollLeft(clamped);
+  targetScrollLeft = dest;
+  if (smooth) {
+    startScrollLerp();
+  } else {
+    if (lerpRaf) { cancelAnimationFrame(lerpRaf); lerpRaf = null; }
+    currentScrollLeft = dest;
+    track.scrollLeft = dest;
+  }
+}
+
+function scheduleMagneticSnap(delay = 140) {
+  clearTimeout(snapTimer);
+  snapTimer = setTimeout(() => {
+    if (isPointerDown || isMobileMode()) return;
+    const nearest = getClosestCardIndexAt(targetScrollLeft);
+    scrollToCard(nearest, true);
+  }, delay);
+}
+
+// Keep active card synced on mobile vertical scroll
 let mobileScrollRaf = null;
 window.addEventListener('scroll', () => {
   if (!isMobileMode()) return;
@@ -1058,30 +1088,27 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
-// Discrete wheel step: 1 scroll gesture = 1 photo snapped firmly to center
-let isWheelStepping = false;
-let wheelLockTimer = null;
-
+// Fluid wheel scroll with gentle magnetic center snap when pausing
 window.addEventListener('wheel', (e) => {
   if (isMobileMode() || lightbox.classList.contains('open')) return;
   e.preventDefault();
 
   const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-  if (Math.abs(delta) < 6) return;
+  if (Math.abs(delta) < 1) return;
 
-  if (isWheelStepping) return;
-  isWheelStepping = true;
+  const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+  if (!lerpRaf) {
+    currentScrollLeft = track.scrollLeft;
+    targetScrollLeft = track.scrollLeft;
+  }
 
-  const dir = delta > 0 ? 1 : -1;
-  scrollToCard(activeIndex + dir, true);
-
-  clearTimeout(wheelLockTimer);
-  wheelLockTimer = setTimeout(() => {
-    isWheelStepping = false;
-  }, 260);
+  // Smooth proportional travel (1 mouse notch ~ 1 card step, trackpad glides smoothly)
+  targetScrollLeft = Math.max(0, Math.min(maxScroll, targetScrollLeft + delta * 1.45));
+  startScrollLerp();
+  scheduleMagneticSnap(150);
 }, { passive: false });
 
-// Mouse drag snaps to nearest centered photo on release
+// Mouse drag glides smoothly and magnetically centers on release
 let isPointerDown = false;
 let hasDragged = false;
 let dragStartX = 0;
@@ -1089,10 +1116,14 @@ let dragStartScrollLeft = 0;
 
 track.addEventListener('mousedown', (e) => {
   if (isMobileMode() || e.button !== 0) return;
+  clearTimeout(snapTimer);
+  if (lerpRaf) { cancelAnimationFrame(lerpRaf); lerpRaf = null; }
   isPointerDown = true;
   hasDragged = false;
   dragStartX = e.pageX;
   dragStartScrollLeft = track.scrollLeft;
+  currentScrollLeft = track.scrollLeft;
+  targetScrollLeft = track.scrollLeft;
 });
 
 window.addEventListener('mousemove', (e) => {
@@ -1104,7 +1135,12 @@ window.addEventListener('mousemove', (e) => {
   }
   if (hasDragged) {
     e.preventDefault();
-    track.scrollLeft = dragStartScrollLeft - dx * 1.25;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const nextPos = Math.max(0, Math.min(maxScroll, dragStartScrollLeft - dx * 1.3));
+    track.scrollLeft = nextPos;
+    currentScrollLeft = nextPos;
+    targetScrollLeft = nextPos;
+    setActiveCard(getClosestCardIndexAt(nextPos));
   }
 });
 
@@ -1113,7 +1149,7 @@ window.addEventListener('mouseup', () => {
   isPointerDown = false;
   track.classList.remove('dragging');
   if (hasDragged) {
-    scrollToCard(getClosestCardIndex(), true);
+    scrollToCard(getClosestCardIndexAt(track.scrollLeft), true);
     setTimeout(() => { hasDragged = false; }, 50);
   }
 });
@@ -1124,7 +1160,6 @@ window.addEventListener('resize', () => {
   }
 });
 
-// Ensure photo 01 is locked dead center on load
 window.addEventListener('load', () => {
   if (!isMobileMode()) scrollToCard(0, false);
 });
