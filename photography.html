@@ -160,7 +160,7 @@
     opacity: 1;
   }
 
-  /* Pure White Horizontal Infinite Wheel Stage */
+  /* Pure White Horizontal Infinite Wheel Stage (Desktop & Mobile) */
   .photo-stage {
     position: relative;
     width: 100vw;
@@ -202,7 +202,7 @@
     cursor: grabbing;
   }
 
-  /* Uniform Compact Cards — Identical Size Across All Photos */
+  /* Uniform Compact Horizontal 3:2 Cards */
   .photo-card {
     flex: 0 0 auto;
     width: var(--thumb-w);
@@ -449,56 +449,21 @@
     }
   }
 
-  /* Mobile: Single Vertical Infinite Column with Center-Focus Opacity */
+  /* Mobile: Horizontal Infinite Wheel (Matching Desktop) */
   @media screen and (max-width: 900px) {
-    html, body {
-      height: auto;
-      min-height: 100%;
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
-    body.lightbox-open {
-      overflow: hidden;
-    }
-    .photo-stage {
-      width: 100%;
-      height: auto;
-      min-height: 100dvh;
-      display: block;
-      overflow: visible;
+    :root {
+      --thumb-w: clamp(190px, 58vw, 250px);
     }
     .photo-track {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-      padding: 0 16px;
-      overflow: visible;
-      cursor: default;
-      transform: translate3d(0, 24px, 0);
-    }
-    .photo-track.ready {
-      transform: translate3d(0, 0, 0);
-    }
-    .photo-card {
-      width: 62vw;
-      max-width: 260px;
-    }
-    .photo-frame img {
-      opacity: 0.48;
-    }
-    .photo-card.is-active .photo-frame img {
-      opacity: 1;
-    }
-    .photo-caption {
-      color: rgba(0, 0, 0, 0.32);
-    }
-    .photo-card.is-active .photo-caption {
-      color: #000000;
+      gap: 18px;
     }
     .motel-minimal-footer {
-      display: none !important;
+      padding: 12px 16px 18px;
+      justify-content: center;
+    }
+    .motel-footer-mail,
+    .motel-footer-copy {
+      display: none;
     }
     .lightbox-overlay {
       cursor: auto;
@@ -533,6 +498,12 @@
     .lightbox-overlay {
       cursor: pointer;
     }
+    .photo-card:hover .photo-frame img {
+      transform: none;
+    }
+    .photo-card:not(.is-active):hover .photo-frame img {
+      opacity: 0.48;
+    }
   }
 </style>
 </head>
@@ -554,7 +525,7 @@
     </div>
 </div>
 
-<!-- INFINITE WHEEL PHOTOGRAPHY GALLERY -->
+<!-- HORIZONTAL INFINITE WHEEL PHOTOGRAPHY GALLERY -->
 <main class="photo-stage">
     <div class="photo-track" id="photoTrack" aria-label="Photography Gallery">
         <div class="photo-card" data-index="0" data-slot="0" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 01">
@@ -1653,26 +1624,18 @@ const galleryCounter = document.getElementById('galleryCounter');
 let activeSlot = totalPhotos;
 let activePhotoIndex = 0;
 
-function isMobileMode() {
-  return window.innerWidth <= 900;
-}
-
 // =========================================================================
-// 1. INFINITE SEAMLESS WHEEL (Desktop Horizontal + Mobile Vertical)
+// 1. INFINITE SEAMLESS HORIZONTAL WHEEL (Desktop & Mobile)
 // =========================================================================
 let targetScrollLeft = 0;
 let currentScrollLeft = 0;
 let lerpRaf = null;
 let snapTimer = null;
 let setSpanX = 0;
-let setSpanY = 0;
+let isTouchScrolling = false;
 
-function measureSpans() {
-  if (!isMobileMode()) {
-    setSpanX = cards[totalPhotos].offsetLeft - cards[0].offsetLeft;
-  } else {
-    setSpanY = cards[totalPhotos].offsetTop - cards[0].offsetTop;
-  }
+function measureSpan() {
+  setSpanX = cards[totalPhotos].offsetLeft - cards[0].offsetLeft;
 }
 
 function setActiveSlot(slot) {
@@ -1692,12 +1655,6 @@ function getSlotCenterScrollLeft(slot) {
   return card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
 }
 
-function getSlotCenterScrollTop(slot) {
-  const card = cards[slot];
-  if (!card) return 0;
-  return card.offsetTop - (window.innerHeight - card.offsetHeight) / 2;
-}
-
 function getClosestSlotAtX(scrollPos) {
   const trackCenter = scrollPos + track.clientWidth / 2;
   let closest = activeSlot;
@@ -1713,25 +1670,9 @@ function getClosestSlotAtX(scrollPos) {
   return closest;
 }
 
-function getClosestSlotAtY() {
-  const viewCenterY = window.innerHeight / 2;
-  let closest = activeSlot;
-  let minDist = Infinity;
-  for (let i = 0; i < cards.length; i++) {
-    const r = cards[i].getBoundingClientRect();
-    const cardCenterY = r.top + r.height / 2;
-    const dist = Math.abs(cardCenterY - viewCenterY);
-    if (dist < minDist) {
-      minDist = dist;
-      closest = i;
-    }
-  }
-  return closest;
-}
-
 // Invisibly wrap horizontal scroll into the middle set whenever leaving [0.5*span, 1.5*span]
 function normalizeHorizontalWrap() {
-  if (!setSpanX) measureSpans();
+  if (!setSpanX) measureSpan();
   if (!setSpanX) return;
 
   if (currentScrollLeft < setSpanX * 0.5) {
@@ -1772,12 +1713,6 @@ function startScrollLerp() {
 }
 
 function scrollToSlot(slot, smooth = true) {
-  if (isMobileMode()) {
-    const targetY = getSlotCenterScrollTop(slot);
-    setActiveSlot(slot);
-    window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'auto' });
-    return;
-  }
   const dest = getSlotCenterScrollLeft(slot);
   targetScrollLeft = dest;
   setActiveSlot(slot);
@@ -1793,35 +1728,46 @@ function scrollToSlot(slot, smooth = true) {
 function scheduleMagneticSnap(delay = 140) {
   clearTimeout(snapTimer);
   snapTimer = setTimeout(() => {
-    if (isPointerDown || isMobileMode()) return;
-    const nearest = getClosestSlotAtX(targetScrollLeft);
+    if (isPointerDown || isTouchScrolling) return;
+    const refPos = lerpRaf ? targetScrollLeft : track.scrollLeft;
+    const nearest = getClosestSlotAtX(refPos);
     scrollToSlot(nearest, true);
   }, delay);
 }
 
-// Mobile vertical infinite loop + center active opacity
-let mobileScrollRaf = null;
-window.addEventListener('scroll', () => {
-  if (!isMobileMode() || lightbox.classList.contains('open')) return;
-  if (!mobileScrollRaf) {
-    mobileScrollRaf = requestAnimationFrame(() => {
-      mobileScrollRaf = null;
-      if (!setSpanY) measureSpans();
-      if (setSpanY > 0) {
-        if (window.scrollY < setSpanY * 0.45) {
-          window.scrollTo(0, window.scrollY + setSpanY);
-        } else if (window.scrollY >= setSpanY * 1.55) {
-          window.scrollTo(0, window.scrollY - setSpanY);
-        }
+// Native horizontal touch scrolling on mobile/touchscreens + infinite wrap + magnetic snap
+let nativeScrollRaf = null;
+track.addEventListener('scroll', () => {
+  if (lerpRaf || isPointerDown) return;
+  if (!nativeScrollRaf) {
+    nativeScrollRaf = requestAnimationFrame(() => {
+      nativeScrollRaf = null;
+      if (!setSpanX) measureSpan();
+      currentScrollLeft = track.scrollLeft;
+      targetScrollLeft = track.scrollLeft;
+      normalizeHorizontalWrap();
+      setActiveSlot(getClosestSlotAtX(track.scrollLeft));
+      if (!isTouchScrolling) {
+        scheduleMagneticSnap(180);
       }
-      setActiveSlot(getClosestSlotAtY());
     });
   }
 }, { passive: true });
 
+track.addEventListener('touchstart', () => {
+  isTouchScrolling = true;
+  clearTimeout(snapTimer);
+  if (lerpRaf) { cancelAnimationFrame(lerpRaf); lerpRaf = null; }
+}, { passive: true });
+
+track.addEventListener('touchend', () => {
+  isTouchScrolling = false;
+  scheduleMagneticSnap(220);
+}, { passive: true });
+
 // Desktop fluid infinite wheel scroll + magnetic center snap
 window.addEventListener('wheel', (e) => {
-  if (isMobileMode() || lightbox.classList.contains('open')) return;
+  if (lightbox.classList.contains('open')) return;
   e.preventDefault();
 
   const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
@@ -1844,7 +1790,7 @@ let dragStartX = 0;
 let dragStartScrollLeft = 0;
 
 track.addEventListener('mousedown', (e) => {
-  if (isMobileMode() || e.button !== 0) return;
+  if (e.button !== 0) return;
   clearTimeout(snapTimer);
   if (lerpRaf) { cancelAnimationFrame(lerpRaf); lerpRaf = null; }
   isPointerDown = true;
@@ -1856,7 +1802,7 @@ track.addEventListener('mousedown', (e) => {
 });
 
 window.addEventListener('mousemove', (e) => {
-  if (!isPointerDown || isMobileMode()) return;
+  if (!isPointerDown) return;
   const dx = e.pageX - dragStartX;
   if (Math.abs(dx) > 6) {
     hasDragged = true;
@@ -1883,22 +1829,21 @@ window.addEventListener('mouseup', () => {
 });
 
 function initPosition() {
-  measureSpans();
-  const middleSlot = totalPhotos + activePhotoIndex;
-  scrollToSlot(middleSlot, false);
+  measureSpan();
+  scrollToSlot(totalPhotos + activePhotoIndex, false);
   requestAnimationFrame(() => {
     track.classList.add('ready');
   });
 }
 
 window.addEventListener('resize', () => {
-  measureSpans();
+  measureSpan();
   scrollToSlot(totalPhotos + activePhotoIndex, false);
 });
 
 window.addEventListener('DOMContentLoaded', initPosition);
 window.addEventListener('load', () => {
-  measureSpans();
+  measureSpan();
   scrollToSlot(totalPhotos + activePhotoIndex, false);
   track.classList.add('ready');
 });
@@ -1955,7 +1900,6 @@ function openLightbox(index, clientX, clientY) {
   showLightboxPhoto(index, false);
   lightbox.classList.add('open');
   lightbox.setAttribute('aria-hidden', 'false');
-  document.body.classList.add('lightbox-open');
 
   if (typeof clientX === 'number' && typeof clientY === 'number') {
     updateCursor(clientX, clientY);
@@ -1965,10 +1909,8 @@ function openLightbox(index, clientX, clientY) {
 function closeLightbox() {
   lightbox.classList.remove('open');
   lightbox.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('lightbox-open');
   lightboxCursor.classList.remove('visible');
 
-  // Center the infinite strip on the middle-copy slot for the viewed photo
   scrollToSlot(totalPhotos + currentIndex, false);
 }
 
@@ -2060,7 +2002,7 @@ window.addEventListener('keydown', (e) => {
     } else if (e.key === 'ArrowLeft') {
       showLightboxPhoto(currentIndex - 1, true);
     }
-  } else if (!isMobileMode()) {
+  } else {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
       scrollToSlot(activeSlot + 1, true);
