@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Photography — Phubbed Studio</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  /* Master Helvetica Typeface Definitions */
+  @font-face {
+    font-family: 'Helvetica';
+    font-style: normal;
+    font-weight: 400;
+    src: url('https://static.parastorage.com/fonts/v2/2af1bf48-e783-4da8-9fa0-599dde29f2d5/v1/helvetica-w01-roman.woff2') format('woff2');
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Helvetica';
+    font-style: normal;
+    font-weight: 700;
+    src: url('https://static.parastorage.com/fonts/v2/2f12de04-5ca4-4ada-9e66-a958673b12b5/v1/helvetica-w01-bold.woff2') format('woff2');
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Helvetica';
+    font-style: normal;
+    font-weight: 900;
+    src: url('https://static.parastorage.com/fonts/v2/2f12de04-5ca4-4ada-9e66-a958673b12b5/v1/helvetica-w01-bold.woff2') format('woff2');
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'helvetica-w01-roman';
+    font-style: normal;
+    font-weight: 400;
+    src: url('https://static.parastorage.com/fonts/v2/2af1bf48-e783-4da8-9fa0-599dde29f2d5/v1/helvetica-w01-roman.woff2') format('woff2');
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'helvetica-w01-roman';
+    font-style: normal;
+    font-weight: 700;
+    src: url('https://static.parastorage.com/fonts/v2/2f12de04-5ca4-4ada-9e66-a958673b12b5/v1/helvetica-w01-bold.woff2') format('woff2');
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'helvetica-w01-bold';
+    font-style: normal;
+    font-weight: 400;
+    src: url('https://static.parastorage.com/fonts/v2/2f12de04-5ca4-4ada-9e66-a958673b12b5/v1/helvetica-w01-bold.woff2') format('woff2');
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'helvetica-w01-bold';
+    font-style: normal;
+    font-weight: 700;
+    src: url('https://static.parastorage.com/fonts/v2/2f12de04-5ca4-4ada-9e66-a958673b12b5/v1/helvetica-w01-bold.woff2') format('woff2');
+    font-display: swap;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    font-family: 'Helvetica', 'helvetica-w01-roman', sans-serif;
+    color: #000000;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Motel Milano Minimal Header */
+  .motel-header-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 26px;
+    box-sizing: border-box;
+    z-index: 9999;
+    pointer-events: none;
+  }
+  .motel-menu-comp {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 4px;
+    padding: 7px 14px;
+    pointer-events: auto;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .motel-menu-comp:hover {
+    background-color: rgba(245, 245, 245, 0.95);
+    border-color: rgba(0, 0, 0, 0.22);
+  }
+  .motel-logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #000000;
+  }
+  .motel-logo-icon {
+    width: 20px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    filter: invert(1);
+  }
+  .motel-brand-title {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: #000000;
+    margin: 0;
+  }
+  .motel-brand-title strong {
+    font-family: 'Helvetica', 'helvetica-w01-bold', sans-serif;
+    font-weight: 700;
+  }
+  .motel-divider {
+    color: rgba(0, 0, 0, 0.3);
+    font-size: 11px;
+    font-weight: 700;
+    margin: 0 1px;
+    user-select: none;
+  }
+  .motel-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .motel-nav-link {
+    font-size: 11px;
+    font-family: 'Helvetica', 'helvetica-w01-bold', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #000000;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+  }
+  .motel-nav-link:hover {
+    opacity: 0.5;
+  }
+  .motel-nav-link.active {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Horizontal Photography Stage */
+  .photo-stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .photo-track {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: clamp(36px, 5vw, 90px);
+    padding-left: 3vw;
+    padding-right: 3vw;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .photo-track::-webkit-scrollbar {
+    display: none;
+  }
+  .photo-track.dragging {
+    cursor: grabbing;
+  }
+
+  /* Uniform Horizontal Card (~1/3 of screen, 3 visible with margins) */
+  .photo-card {
+    flex: 0 0 auto;
+    width: clamp(280px, 31vw, 520px);
+    aspect-ratio: 3 / 2;
+    position: relative;
+    cursor: pointer;
+    outline: none;
+    /* Slide-in from right initial state */
+    opacity: 0;
+    transform: translate3d(88px, 0, 0);
+    transition:
+      opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+  }
+  .photo-card.in-view {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  .photo-frame {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #f4f4f4;
+    position: relative;
+  }
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  }
+  .photo-card:hover .photo-frame img {
+    transform: scale(1.03);
+  }
+
+  /* Minimal Footer */
+  .motel-minimal-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 26px 20px;
+    box-sizing: border-box;
+    z-index: 9998;
+    pointer-events: none;
+  }
+  .motel-footer-mail {
+    pointer-events: auto;
+    font-size: 11px;
+    font-family: 'Helvetica', 'helvetica-w01-bold', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #000000;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+  .motel-footer-mail:hover {
+    opacity: 0.55;
+  }
+  .motel-footer-center {
+    font-size: 11px;
+    font-family: 'Helvetica', 'helvetica-w01-bold', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.45);
+    user-select: none;
+  }
+  .motel-footer-copy {
+    pointer-events: auto;
+    font-size: 11px;
+    font-family: 'Helvetica', 'helvetica-w01-bold', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #000000;
+    user-select: none;
+  }
+
+  /* =========================================================
+     FULLSCREEN LIGHTBOX + DIFFERENCE PREV / NEXT CURSOR
+     ========================================================= */
+  .lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: #ffffff;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: none;
+    user-select: none;
+  }
+  .lightbox-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .lightbox-img-wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .lightbox-img {
+    max-width: 100vw;
+    max-height: 100vh;
+    max-height: 100dvh;
+    width: auto;
+    height: 100vh;
+    height: 100dvh;
+    object-fit: contain;
+    display: block;
+    transition: opacity 0.22s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+  .lightbox-img.switching {
+    opacity: 0;
+  }
+
+  /* Top-left Project Name (mix-blend-mode: difference for constant contrast) */
+  .lightbox-project {
+    position: fixed;
+    top: 22px;
+    left: 26px;
+    z-index: 100005;
+    font-family: 'Helvetica', 'helvetica-w01-bold', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    user-select: none;
+    max-width: calc(100vw - 130px);
+    line-height: 1.4;
+  }
+
+  /* Top-right Close Button */
+  .lightbox-close {
+    position: fixed;
+    top: 18px;
+    right: 24px;
+    z-index: 100006;
+    background: none;
+    border: none;
+    padding: 6px 4px;
+    font-family: 'Helvetica', 'helvetica-w01-bold', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+    mix-blend-mode: difference;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+  .lightbox-close:hover {
+    opacity: 0.6;
+  }
+
+  /* Bottom-right Counter */
+  .lightbox-counter {
+    position: fixed;
+    bottom: 20px;
+    right: 26px;
+    z-index: 100005;
+    font-family: 'Helvetica', 'helvetica-w01-bold', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Custom Prev / Next Cursor in Difference Blend Mode */
+  .lightbox-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100010;
+    pointer-events: none;
+    font-family: 'Helvetica', 'helvetica-w01-bold', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffffff;
+    mix-blend-mode: difference;
+    transform: translate3d(-50%, -50%, 0);
+    opacity: 0;
+    transition: opacity 0.14s ease;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .lightbox-cursor.visible {
+    opacity: 1;
+  }
+
+  /* Mobile Responsive */
+  @media screen and (max-width: 900px) {
+    .motel-header-bar {
+      padding: 10px 12px;
+      gap: 6px;
+    }
+    .motel-menu-comp {
+      padding: 6px 10px;
+      gap: 8px;
+    }
+    .motel-logo-icon {
+      width: 18px;
+      height: 18px;
+    }
+    .motel-divider {
+      font-size: 9px;
+      opacity: 0.35;
+    }
+    .motel-nav-links {
+      gap: 8px;
+    }
+    .motel-nav-link {
+      font-size: 10px;
+      letter-spacing: 0.05em;
+    }
+    .motel-brand-title {
+      display: none !important;
+    }
+    .photo-track {
+      gap: 18px;
+      padding-left: 14vw;
+      padding-right: 14vw;
+    }
+    .photo-card {
+      width: 72vw;
+      aspect-ratio: 3 / 2;
+    }
+    .motel-minimal-footer {
+      padding: 12px 16px 16px;
+    }
+    .motel-footer-mail,
+    .motel-footer-copy {
+      display: none;
+    }
+    .motel-minimal-footer {
+      justify-content: center;
+    }
+    .lightbox-overlay {
+      cursor: auto;
+    }
+    .lightbox-img {
+      width: 100vw;
+      height: auto;
+      max-height: 100dvh;
+    }
+    .lightbox-project {
+      top: 16px;
+      left: 16px;
+      font-size: 10px;
+      max-width: calc(100vw - 95px);
+    }
+    .lightbox-close {
+      top: 12px;
+      right: 14px;
+      font-size: 10px;
+    }
+    .lightbox-counter {
+      bottom: 16px;
+      right: 16px;
+      font-size: 10px;
+    }
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .lightbox-cursor {
+      display: none !important;
+    }
+    .lightbox-overlay {
+      cursor: pointer;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- MOTEL MILANO MINIMAL HEADER -->
+<div class="motel-header-bar">
+    <div class="motel-menu-comp">
+        <a href="index.html" class="motel-logo-wrap" title="Phubbed Studio - Home">
+            <img src="./HOME _ Phubbed Studio_files/Pink Poppy Flowers.png" alt="Phubbed Logo" class="motel-logo-icon" />
+            <span class="motel-brand-title"><strong>Phubbed</strong>Studio</span>
+        </a>
+        <span class="motel-divider">||</span>
+        <div class="motel-nav-links">
+            <a href="portfolio.html" class="motel-nav-link">PORTFOLIO</a>
+            <a href="photography.html" class="motel-nav-link active">PHOTOGRAPHY</a>
+            <a href="CONTACT _ Phubbed Studio.html" class="motel-nav-link">CONTACT</a>
+        </div>
+    </div>
+</div>
+
+<!-- HORIZONTAL PHOTOGRAPHY GALLERY -->
+<main class="photo-stage">
+    <div class="photo-track" id="photoTrack" aria-label="Photography Gallery">
+        <div class="photo-card" data-index="0" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 01">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_01.webp" alt="Tursport 01" loading="eager" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="1" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 02">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_02.webp" alt="Tursport 02" loading="eager" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="2" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 03">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_03.webp" alt="Tursport 03" loading="eager" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="3" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 04">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_04.webp" alt="Tursport 04" loading="eager" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="4" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 05">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_05.webp" alt="Tursport 05" loading="eager" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="5" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 06">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_06.webp" alt="Tursport 06" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="6" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 07">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_07.webp" alt="Tursport 07" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="7" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 08">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_08.webp" alt="Tursport 08" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="8" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 09">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_09.webp" alt="Tursport 09" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="9" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 10">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_10.webp" alt="Tursport 10" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="10" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 11">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_11.webp" alt="Tursport 11" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="11" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 12">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_01.webp" alt="Soulstice — Parco delle Memorie Industriali 12" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="12" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 13">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_02.webp" alt="Soulstice — Parco delle Memorie Industriali 13" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="13" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 14">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_03.webp" alt="Soulstice — Parco delle Memorie Industriali 14" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="14" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 15">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_04.webp" alt="Soulstice — Parco delle Memorie Industriali 15" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="15" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 16">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_05.webp" alt="Soulstice — Parco delle Memorie Industriali 16" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="16" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 17">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_06.webp" alt="Soulstice — Parco delle Memorie Industriali 17" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="17" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 18">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_07.webp" alt="Soulstice — Parco delle Memorie Industriali 18" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="18" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 19">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_08.webp" alt="Soulstice — Parco delle Memorie Industriali 19" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="19" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 20">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_09.webp" alt="Soulstice — Parco delle Memorie Industriali 20" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="20" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 21">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_10.webp" alt="Soulstice — Parco delle Memorie Industriali 21" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="21" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 22">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_11.webp" alt="Soulstice — Parco delle Memorie Industriali 22" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="22" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 23">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_12.webp" alt="Soulstice — Parco delle Memorie Industriali 23" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="23" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 24">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_13.webp" alt="Soulstice — Parco delle Memorie Industriali 24" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="24" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 25">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_14.webp" alt="Soulstice — Parco delle Memorie Industriali 25" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="25" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 26">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_01.webp" alt="Muurger 26" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="26" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 27">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_02.webp" alt="Muurger 27" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="27" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 28">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_03.webp" alt="Muurger 28" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="28" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 29">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_04.webp" alt="Muurger 29" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="29" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 30">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_05.webp" alt="Muurger 30" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="30" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 31">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_06.webp" alt="Muurger 31" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="31" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 32">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_07.webp" alt="Muurger 32" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="32" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 33">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_08.webp" alt="Muurger 33" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="33" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 34">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_09.webp" alt="Muurger 34" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="34" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 35">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_10.webp" alt="Muurger 35" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="35" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 36">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_11.webp" alt="Muurger 36" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="36" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 37">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_12.webp" alt="Muurger 37" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="37" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 38">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_13.webp" alt="Muurger 38" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="38" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 39">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_14.webp" alt="Muurger 39" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="39" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 40">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_01.webp" alt="Jhana Loft 40" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="40" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 41">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_02.webp" alt="Jhana Loft 41" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="41" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 42">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_03.webp" alt="Jhana Loft 42" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="42" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 43">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_04.webp" alt="Jhana Loft 43" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="43" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 44">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_05.webp" alt="Jhana Loft 44" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="44" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 45">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_06.webp" alt="Jhana Loft 45" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="45" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 46">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_01.webp" alt="Soulstice — Volt 46" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="46" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 47">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_02.webp" alt="Soulstice — Volt 47" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="47" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 48">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_03.webp" alt="Soulstice — Volt 48" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="48" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 49">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_04.webp" alt="Soulstice — Volt 49" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="49" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 50">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_05.webp" alt="Soulstice — Volt 50" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="50" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 51">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_06.webp" alt="Soulstice — Volt 51" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="51" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 52">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_07.webp" alt="Soulstice — Volt 52" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+        <div class="photo-card" data-index="52" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 53">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_08.webp" alt="Soulstice — Volt 53" loading="lazy" decoding="async" draggable="false">
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- MINIMAL FOOTER -->
+<div class="motel-minimal-footer">
+    <a href="mailto:phubbed.studio@gmail.com" class="motel-footer-mail">phubbed.studio@gmail.com</a>
+    <div class="motel-footer-center" id="galleryCounter">01 / 53</div>
+    <div class="motel-footer-copy">&copy;2026 PHUBBED STUDIO&trade;</div>
+</div>
+
+<!-- FULLSCREEN LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="lightbox-project" id="lightboxProject"></div>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close fullscreen">CLOSE</button>
+    <div class="lightbox-img-wrap">
+        <img class="lightbox-img" id="lightboxImg" src="" alt="" draggable="false">
+    </div>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+    <div class="lightbox-cursor" id="lightboxCursor">Next</div>
+</div>
+
+<script>
+const PHOTOS = [{"src":"photography_web/tursport/tursport_01.webp","project":"Tursport","num":"01"},{"src":"photography_web/tursport/tursport_02.webp","project":"Tursport","num":"02"},{"src":"photography_web/tursport/tursport_03.webp","project":"Tursport","num":"03"},{"src":"photography_web/tursport/tursport_04.webp","project":"Tursport","num":"04"},{"src":"photography_web/tursport/tursport_05.webp","project":"Tursport","num":"05"},{"src":"photography_web/tursport/tursport_06.webp","project":"Tursport","num":"06"},{"src":"photography_web/tursport/tursport_07.webp","project":"Tursport","num":"07"},{"src":"photography_web/tursport/tursport_08.webp","project":"Tursport","num":"08"},{"src":"photography_web/tursport/tursport_09.webp","project":"Tursport","num":"09"},{"src":"photography_web/tursport/tursport_10.webp","project":"Tursport","num":"10"},{"src":"photography_web/tursport/tursport_11.webp","project":"Tursport","num":"11"},{"src":"photography_web/soulstice_parco/soulstice_parco_01.webp","project":"Soulstice — Parco delle Memorie Industriali","num":"12"},{"src":"photography_web/soulstice_parco/soulstice_parco_02.webp","project":"Soulstice — Parco delle Memorie Industriali","num":"13"},{"src":"photography_web/soulstice_parco/soulstice_parco_03.webp","project":"Soulstice — Parco delle Memorie Industriali","num":"14"},{"src":"photography_web/soulstice_parco/soulstice_parco_04.webp","project":"Soulstice — Parco delle Memorie Industriali","num":"15"},{"src":"photography_web/soulstice_parco/soulstice_parco_05.webp","project":"Soulstice — Parco delle Memorie Industriali","num":"16"},{"src":"photography_web/soulstice_parco/soulstice_parco_06.webp","project":"Soulstice — Parco delle Memorie Industriali","num":"17"},{"src":"photography_web/soulstice_parco/soulstice_parco_07.webp","project":"Soulstice — Parco delle Memorie Industriali","num":"18"},{"src":"photography_web/soulstice_parco/soulstice_parco_08.webp","project":"Soulstice — Parco delle Memorie Industriali","num":"19"},{"src":"photography_web/soulstice_parco/soulstice_parco_09.webp","project":"Soulstice — Parco delle Memorie Industriali","num":"20"},{"src":"photography_web/soulstice_parco/soulstice_parco_10.webp","project":"Soulstice — Parco delle Memorie Industriali","num":"21"},{"src":"photography_web/soulstice_parco/soulstice_parco_11.webp","project":"Soulstice — Parco delle Memorie Industriali","num":"22"},{"src":"photography_web/soulstice_parco/soulstice_parco_12.webp","project":"Soulstice — Parco delle Memorie Industriali","num":"23"},{"src":"photography_web/soulstice_parco/soulstice_parco_13.webp","project":"Soulstice — Parco delle Memorie Industriali","num":"24"},{"src":"photography_web/soulstice_parco/soulstice_parco_14.webp","project":"Soulstice — Parco delle Memorie Industriali","num":"25"},{"src":"photography_web/muurger/muurger_01.webp","project":"Muurger","num":"26"},{"src":"photography_web/muurger/muurger_02.webp","project":"Muurger","num":"27"},{"src":"photography_web/muurger/muurger_03.webp","project":"Muurger","num":"28"},{"src":"photography_web/muurger/muurger_04.webp","project":"Muurger","num":"29"},{"src":"photography_web/muurger/muurger_05.webp","project":"Muurger","num":"30"},{"src":"photography_web/muurger/muurger_06.webp","project":"Muurger","num":"31"},{"src":"photography_web/muurger/muurger_07.webp","project":"Muurger","num":"32"},{"src":"photography_web/muurger/muurger_08.webp","project":"Muurger","num":"33"},{"src":"photography_web/muurger/muurger_09.webp","project":"Muurger","num":"34"},{"src":"photography_web/muurger/muurger_10.webp","project":"Muurger","num":"35"},{"src":"photography_web/muurger/muurger_11.webp","project":"Muurger","num":"36"},{"src":"photography_web/muurger/muurger_12.webp","project":"Muurger","num":"37"},{"src":"photography_web/muurger/muurger_13.webp","project":"Muurger","num":"38"},{"src":"photography_web/muurger/muurger_14.webp","project":"Muurger","num":"39"},{"src":"photography_web/jhanaloft/jhanaloft_01.webp","project":"Jhana Loft","num":"40"},{"src":"photography_web/jhanaloft/jhanaloft_02.webp","project":"Jhana Loft","num":"41"},{"src":"photography_web/jhanaloft/jhanaloft_03.webp","project":"Jhana Loft","num":"42"},{"src":"photography_web/jhanaloft/jhanaloft_04.webp","project":"Jhana Loft","num":"43"},{"src":"photography_web/jhanaloft/jhanaloft_05.webp","project":"Jhana Loft","num":"44"},{"src":"photography_web/jhanaloft/jhanaloft_06.webp","project":"Jhana Loft","num":"45"},{"src":"photography_web/soulstice_volt/soulstice_volt_01.webp","project":"Soulstice — Volt","num":"46"},{"src":"photography_web/soulstice_volt/soulstice_volt_02.webp","project":"Soulstice — Volt","num":"47"},{"src":"photography_web/soulstice_volt/soulstice_volt_03.webp","project":"Soulstice — Volt","num":"48"},{"src":"photography_web/soulstice_volt/soulstice_volt_04.webp","project":"Soulstice — Volt","num":"49"},{"src":"photography_web/soulstice_volt/soulstice_volt_05.webp","project":"Soulstice — Volt","num":"50"},{"src":"photography_web/soulstice_volt/soulstice_volt_06.webp","project":"Soulstice — Volt","num":"51"},{"src":"photography_web/soulstice_volt/soulstice_volt_07.webp","project":"Soulstice — Volt","num":"52"},{"src":"photography_web/soulstice_volt/soulstice_volt_08.webp","project":"Soulstice — Volt","num":"53"}];
+const totalPhotos = PHOTOS.length;
+const totalStr = String(totalPhotos).padStart(2, '0');
+
+const track = document.getElementById('photoTrack');
+const cards = Array.from(document.querySelectorAll('.photo-card'));
+const galleryCounter = document.getElementById('galleryCounter');
+
+// =========================================================================
+// 1. SLIDE-IN FROM RIGHT ANIMATION (Initial stagger + IntersectionObserver)
+// =========================================================================
+let initialStaggerCount = 0;
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting && !entry.target.classList.contains('in-view')) {
+      const card = entry.target;
+      const delay = initialStaggerCount < 4 ? initialStaggerCount * 110 : 40;
+      initialStaggerCount++;
+      setTimeout(() => {
+        card.classList.add('in-view');
+      }, delay);
+      observer.unobserve(card);
+    }
+  });
+}, {
+  root: track,
+  rootMargin: '0px 80px 0px 80px',
+  threshold: 0.05
+});
+
+cards.forEach((card) => observer.observe(card));
+
+// =========================================================================
+// 2. LIVE COUNTER UPDATE ON SCROLL (Tracks centered photo)
+// =========================================================================
+let counterRaf = null;
+function updateGalleryCounter() {
+  counterRaf = null;
+  const trackCenter = track.scrollLeft + track.clientWidth / 2;
+  let closestIdx = 0;
+  let minDist = Infinity;
+  for (let i = 0; i < cards.length; i++) {
+    const cardCenter = cards[i].offsetLeft + cards[i].offsetWidth / 2;
+    const dist = Math.abs(cardCenter - trackCenter);
+    if (dist < minDist) {
+      minDist = dist;
+      closestIdx = i;
+    }
+  }
+  galleryCounter.textContent = PHOTOS[closestIdx].num + ' / ' + totalStr;
+}
+
+track.addEventListener('scroll', () => {
+  if (!counterRaf) {
+    counterRaf = requestAnimationFrame(updateGalleryCounter);
+  }
+}, { passive: true });
+
+// =========================================================================
+// 3. WHEEL TO HORIZONTAL SCROLL + MOUSE DRAG (Distinguishing drag vs click)
+// =========================================================================
+window.addEventListener('wheel', (e) => {
+  if (lightbox.classList.contains('open')) return;
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+    track.scrollLeft += e.deltaY * 1.05;
+  } else {
+    track.scrollLeft += e.deltaX;
+  }
+}, { passive: true });
+
+let isPointerDown = false;
+let hasDragged = false;
+let dragStartX = 0;
+let dragStartScrollLeft = 0;
+
+track.addEventListener('mousedown', (e) => {
+  if (e.button !== 0) return;
+  isPointerDown = true;
+  hasDragged = false;
+  dragStartX = e.pageX;
+  dragStartScrollLeft = track.scrollLeft;
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (!isPointerDown) return;
+  const dx = e.pageX - dragStartX;
+  if (Math.abs(dx) > 6) {
+    hasDragged = true;
+    track.classList.add('dragging');
+  }
+  if (hasDragged) {
+    e.preventDefault();
+    track.scrollLeft = dragStartScrollLeft - dx * 1.4;
+  }
+});
+
+window.addEventListener('mouseup', () => {
+  if (!isPointerDown) return;
+  isPointerDown = false;
+  track.classList.remove('dragging');
+  if (hasDragged) {
+    setTimeout(() => { hasDragged = false; }, 40);
+  }
+});
+
+// =========================================================================
+// 4. FULLSCREEN LIGHTBOX + DIFFERENCE PREV / NEXT CURSOR
+// =========================================================================
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxProject = document.getElementById('lightboxProject');
+const lightboxCounter = document.getElementById('lightboxCounter');
+const lightboxClose = document.getElementById('lightboxClose');
+const lightboxCursor = document.getElementById('lightboxCursor');
+
+let currentIndex = 0;
+let isHoveringClose = false;
+
+function preloadImage(index) {
+  const safeIdx = (index + totalPhotos) % totalPhotos;
+  const img = new Image();
+  img.src = PHOTOS[safeIdx].src;
+}
+
+function showLightboxPhoto(index, animate = true) {
+  currentIndex = (index + totalPhotos) % totalPhotos;
+  const item = PHOTOS[currentIndex];
+
+  lightboxProject.textContent = item.project;
+  lightboxCounter.textContent = item.num + ' / ' + totalStr;
+
+  if (animate) {
+    lightboxImg.classList.add('switching');
+    const nextSrc = item.src;
+    const pre = new Image();
+    pre.onload = () => {
+      lightboxImg.src = nextSrc;
+      lightboxImg.alt = item.project + ' ' + item.num;
+      requestAnimationFrame(() => {
+        lightboxImg.classList.remove('switching');
+      });
+    };
+    pre.src = nextSrc;
+  } else {
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.project + ' ' + item.num;
+    lightboxImg.classList.remove('switching');
+  }
+
+  preloadImage(currentIndex + 1);
+  preloadImage(currentIndex - 1);
+}
+
+function openLightbox(index, clientX, clientY) {
+  showLightboxPhoto(index, false);
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden', 'false');
+
+  if (typeof clientX === 'number' && typeof clientY === 'number') {
+    updateCursor(clientX, clientY);
+  }
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden', 'true');
+  lightboxCursor.classList.remove('visible');
+
+  // Center the strip on the last viewed image
+  const targetCard = cards[currentIndex];
+  if (targetCard) {
+    const targetScroll = targetCard.offsetLeft - (track.clientWidth - targetCard.offsetWidth) / 2;
+    track.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+  }
+}
+
+function updateCursor(clientX, clientY) {
+  lightboxCursor.style.left = clientX + 'px';
+  lightboxCursor.style.top = clientY + 'px';
+  lightboxCursor.textContent = clientX < window.innerWidth / 2 ? 'Prev' : 'Next';
+  if (!isHoveringClose && lightbox.classList.contains('open')) {
+    lightboxCursor.classList.add('visible');
+  }
+}
+
+cards.forEach((card) => {
+  card.addEventListener('click', (e) => {
+    if (hasDragged) return;
+    const idx = parseInt(card.dataset.index, 10);
+    openLightbox(idx, e.clientX, e.clientY);
+  });
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const idx = parseInt(card.dataset.index, 10);
+      openLightbox(idx);
+    }
+  });
+});
+
+lightbox.addEventListener('mousemove', (e) => {
+  updateCursor(e.clientX, e.clientY);
+});
+
+lightbox.addEventListener('mouseleave', () => {
+  lightboxCursor.classList.remove('visible');
+});
+
+lightboxClose.addEventListener('mouseenter', () => {
+  isHoveringClose = true;
+  lightboxCursor.classList.remove('visible');
+});
+
+lightboxClose.addEventListener('mouseleave', () => {
+  isHoveringClose = false;
+  if (lightbox.classList.contains('open')) {
+    lightboxCursor.classList.add('visible');
+  }
+});
+
+lightboxClose.addEventListener('click', (e) => {
+  e.stopPropagation();
+  closeLightbox();
+});
+
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightboxClose || lightboxClose.contains(e.target)) return;
+  if (e.clientX < window.innerWidth / 2) {
+    showLightboxPhoto(currentIndex - 1, true);
+  } else {
+    showLightboxPhoto(currentIndex + 1, true);
+  }
+});
+
+// Touch swipe navigation inside lightbox
+let touchStartX = 0;
+let touchStartY = 0;
+lightbox.addEventListener('touchstart', (e) => {
+  if (e.touches.length !== 1) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+lightbox.addEventListener('touchend', (e) => {
+  if (e.changedTouches.length !== 1) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+    e.preventDefault();
+    if (dx < 0) showLightboxPhoto(currentIndex + 1, true);
+    else showLightboxPhoto(currentIndex - 1, true);
+  }
+});
+
+// Keyboard navigation
+window.addEventListener('keydown', (e) => {
+  if (lightbox.classList.contains('open')) {
+    if (e.key === 'Escape') {
+      closeLightbox();
+    } else if (e.key === 'ArrowRight') {
+      showLightboxPhoto(currentIndex + 1, true);
+    } else if (e.key === 'ArrowLeft') {
+      showLightboxPhoto(currentIndex - 1, true);
+    }
+  } else {
+    if (e.key === 'ArrowRight') {
+      track.scrollBy({ left: track.clientWidth * 0.36, behavior: 'smooth' });
+    } else if (e.key === 'ArrowLeft') {
+      track.scrollBy({ left: -track.clientWidth * 0.36, behavior: 'smooth' });
+    }
+  }
+});
+</script>
+</body>
+</html>
