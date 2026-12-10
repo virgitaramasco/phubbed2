@@ -160,7 +160,7 @@
     opacity: 1;
   }
 
-  /* Pure White Horizontal Photography Stage */
+  /* Pure White Horizontal Infinite Wheel Stage */
   .photo-stage {
     position: relative;
     width: 100vw;
@@ -179,7 +179,7 @@
     flex-wrap: nowrap;
     align-items: center;
     gap: clamp(22px, 2.4vw, 38px);
-    padding: 36px calc(50vw - var(--thumb-w) / 2);
+    padding: 36px 0;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
@@ -187,6 +187,13 @@
     cursor: grab;
     user-select: none;
     -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    transform: translate3d(56px, 0, 0);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .photo-track.ready {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
   .photo-track::-webkit-scrollbar {
     display: none;
@@ -202,17 +209,6 @@
     position: relative;
     cursor: pointer;
     outline: none;
-    /* Slide-in from right initial state */
-    opacity: 0;
-    transform: translate3d(64px, 0, 0);
-    transition:
-      opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: transform, opacity;
-  }
-  .photo-card.in-view {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
   }
 
   .photo-frame {
@@ -222,7 +218,7 @@
     background: #ffffff;
     position: relative;
   }
-  /* Centered active photo = 100% opacity, side photos softly dimmed (like Portfolio) */
+  /* Centered active photo = 100% opacity, side photos softly dimmed */
   .photo-frame img {
     width: 100%;
     height: 100%;
@@ -232,7 +228,7 @@
     user-select: none;
     -webkit-user-drag: none;
     opacity: 0.48;
-    transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .photo-card.is-active .photo-frame img {
     opacity: 1;
@@ -453,7 +449,7 @@
     }
   }
 
-  /* Mobile: Single Vertical Column with Same Center-Focus Opacity Principle */
+  /* Mobile: Single Vertical Infinite Column with Center-Focus Opacity */
   @media screen and (max-width: 900px) {
     html, body {
       height: auto;
@@ -477,17 +473,17 @@
       flex-direction: column;
       align-items: center;
       gap: 24px;
-      padding: calc(50dvh - 31vw) 16px calc(50dvh - 31vw);
+      padding: 0 16px;
       overflow: visible;
       cursor: default;
+      transform: translate3d(0, 24px, 0);
+    }
+    .photo-track.ready {
+      transform: translate3d(0, 0, 0);
     }
     .photo-card {
       width: 50vw;
       max-width: 210px;
-      transform: translate3d(0, 24px, 0);
-    }
-    .photo-card.in-view {
-      transform: translate3d(0, 0, 0);
     }
     .photo-frame img {
       opacity: 0.48;
@@ -558,358 +554,1066 @@
     </div>
 </div>
 
-<!-- PHOTOGRAPHY GALLERY (Stepped Center-Locked Horizontal Desktop / Vertical Grid Mobile) -->
+<!-- INFINITE WHEEL PHOTOGRAPHY GALLERY -->
 <main class="photo-stage">
     <div class="photo-track" id="photoTrack" aria-label="Photography Gallery">
-        <div class="photo-card is-active" data-index="0" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 01">
+        <div class="photo-card" data-index="0" data-slot="0" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 01">
             <div class="photo-frame">
-                <img src="photography_web/tursport/tursport_01.webp" alt="Tursport 01" loading="eager" decoding="async" draggable="false">
+                <img src="photography_web/tursport/tursport_01.webp" alt="Tursport 01" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">01</div>
         </div>
-        <div class="photo-card" data-index="1" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 02">
+        <div class="photo-card" data-index="1" data-slot="1" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 02">
             <div class="photo-frame">
-                <img src="photography_web/tursport/tursport_02.webp" alt="Tursport 02" loading="eager" decoding="async" draggable="false">
+                <img src="photography_web/tursport/tursport_02.webp" alt="Tursport 02" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">02</div>
         </div>
-        <div class="photo-card" data-index="2" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 03">
+        <div class="photo-card" data-index="2" data-slot="2" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 03">
             <div class="photo-frame">
-                <img src="photography_web/tursport/tursport_03.webp" alt="Tursport 03" loading="eager" decoding="async" draggable="false">
+                <img src="photography_web/tursport/tursport_03.webp" alt="Tursport 03" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">03</div>
         </div>
-        <div class="photo-card" data-index="3" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 04">
+        <div class="photo-card" data-index="3" data-slot="3" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 04">
             <div class="photo-frame">
-                <img src="photography_web/tursport/tursport_04.webp" alt="Tursport 04" loading="eager" decoding="async" draggable="false">
+                <img src="photography_web/tursport/tursport_04.webp" alt="Tursport 04" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">04</div>
         </div>
-        <div class="photo-card" data-index="4" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 05">
+        <div class="photo-card" data-index="4" data-slot="4" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 05">
             <div class="photo-frame">
-                <img src="photography_web/tursport/tursport_05.webp" alt="Tursport 05" loading="eager" decoding="async" draggable="false">
+                <img src="photography_web/tursport/tursport_05.webp" alt="Tursport 05" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">05</div>
         </div>
-        <div class="photo-card" data-index="5" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 06">
+        <div class="photo-card" data-index="5" data-slot="5" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 06">
             <div class="photo-frame">
-                <img src="photography_web/tursport/tursport_06.webp" alt="Tursport 06" loading="eager" decoding="async" draggable="false">
+                <img src="photography_web/tursport/tursport_06.webp" alt="Tursport 06" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">06</div>
         </div>
-        <div class="photo-card" data-index="6" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 07">
+        <div class="photo-card" data-index="6" data-slot="6" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 07">
             <div class="photo-frame">
-                <img src="photography_web/tursport/tursport_07.webp" alt="Tursport 07" loading="eager" decoding="async" draggable="false">
+                <img src="photography_web/tursport/tursport_07.webp" alt="Tursport 07" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">07</div>
         </div>
-        <div class="photo-card" data-index="7" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 08">
+        <div class="photo-card" data-index="7" data-slot="7" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 08">
             <div class="photo-frame">
-                <img src="photography_web/tursport/tursport_08.webp" alt="Tursport 08" loading="eager" decoding="async" draggable="false">
+                <img src="photography_web/tursport/tursport_08.webp" alt="Tursport 08" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">08</div>
         </div>
-        <div class="photo-card" data-index="8" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 09">
+        <div class="photo-card" data-index="8" data-slot="8" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 09">
             <div class="photo-frame">
-                <img src="photography_web/tursport/tursport_09.webp" alt="Tursport 09" loading="eager" decoding="async" draggable="false">
+                <img src="photography_web/tursport/tursport_09.webp" alt="Tursport 09" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">09</div>
         </div>
-        <div class="photo-card" data-index="9" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 10">
+        <div class="photo-card" data-index="9" data-slot="9" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 10">
             <div class="photo-frame">
-                <img src="photography_web/tursport/tursport_10.webp" alt="Tursport 10" loading="eager" decoding="async" draggable="false">
+                <img src="photography_web/tursport/tursport_10.webp" alt="Tursport 10" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">10</div>
         </div>
-        <div class="photo-card" data-index="10" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 11">
+        <div class="photo-card" data-index="10" data-slot="10" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 11">
             <div class="photo-frame">
                 <img src="photography_web/tursport/tursport_11.webp" alt="Tursport 11" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">11</div>
         </div>
-        <div class="photo-card" data-index="11" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 12">
+        <div class="photo-card" data-index="11" data-slot="11" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 12">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_parco/soulstice_parco_01.webp" alt="Soulstice — Parco delle Memorie Industriali 12" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">12</div>
         </div>
-        <div class="photo-card" data-index="12" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 13">
+        <div class="photo-card" data-index="12" data-slot="12" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 13">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_parco/soulstice_parco_02.webp" alt="Soulstice — Parco delle Memorie Industriali 13" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">13</div>
         </div>
-        <div class="photo-card" data-index="13" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 14">
+        <div class="photo-card" data-index="13" data-slot="13" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 14">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_parco/soulstice_parco_03.webp" alt="Soulstice — Parco delle Memorie Industriali 14" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">14</div>
         </div>
-        <div class="photo-card" data-index="14" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 15">
+        <div class="photo-card" data-index="14" data-slot="14" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 15">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_parco/soulstice_parco_04.webp" alt="Soulstice — Parco delle Memorie Industriali 15" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">15</div>
         </div>
-        <div class="photo-card" data-index="15" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 16">
+        <div class="photo-card" data-index="15" data-slot="15" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 16">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_parco/soulstice_parco_05.webp" alt="Soulstice — Parco delle Memorie Industriali 16" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">16</div>
         </div>
-        <div class="photo-card" data-index="16" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 17">
+        <div class="photo-card" data-index="16" data-slot="16" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 17">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_parco/soulstice_parco_06.webp" alt="Soulstice — Parco delle Memorie Industriali 17" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">17</div>
         </div>
-        <div class="photo-card" data-index="17" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 18">
+        <div class="photo-card" data-index="17" data-slot="17" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 18">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_parco/soulstice_parco_07.webp" alt="Soulstice — Parco delle Memorie Industriali 18" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">18</div>
         </div>
-        <div class="photo-card" data-index="18" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 19">
+        <div class="photo-card" data-index="18" data-slot="18" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 19">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_parco/soulstice_parco_08.webp" alt="Soulstice — Parco delle Memorie Industriali 19" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">19</div>
         </div>
-        <div class="photo-card" data-index="19" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 20">
+        <div class="photo-card" data-index="19" data-slot="19" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 20">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_parco/soulstice_parco_09.webp" alt="Soulstice — Parco delle Memorie Industriali 20" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">20</div>
         </div>
-        <div class="photo-card" data-index="20" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 21">
+        <div class="photo-card" data-index="20" data-slot="20" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 21">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_parco/soulstice_parco_10.webp" alt="Soulstice — Parco delle Memorie Industriali 21" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">21</div>
         </div>
-        <div class="photo-card" data-index="21" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 22">
+        <div class="photo-card" data-index="21" data-slot="21" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 22">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_parco/soulstice_parco_11.webp" alt="Soulstice — Parco delle Memorie Industriali 22" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">22</div>
         </div>
-        <div class="photo-card" data-index="22" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 23">
+        <div class="photo-card" data-index="22" data-slot="22" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 23">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_parco/soulstice_parco_12.webp" alt="Soulstice — Parco delle Memorie Industriali 23" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">23</div>
         </div>
-        <div class="photo-card" data-index="23" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 24">
+        <div class="photo-card" data-index="23" data-slot="23" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 24">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_parco/soulstice_parco_13.webp" alt="Soulstice — Parco delle Memorie Industriali 24" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">24</div>
         </div>
-        <div class="photo-card" data-index="24" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 25">
+        <div class="photo-card" data-index="24" data-slot="24" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 25">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_parco/soulstice_parco_14.webp" alt="Soulstice — Parco delle Memorie Industriali 25" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">25</div>
         </div>
-        <div class="photo-card" data-index="25" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 26">
+        <div class="photo-card" data-index="25" data-slot="25" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 26">
             <div class="photo-frame">
                 <img src="photography_web/muurger/muurger_01.webp" alt="Muurger 26" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">26</div>
         </div>
-        <div class="photo-card" data-index="26" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 27">
+        <div class="photo-card" data-index="26" data-slot="26" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 27">
             <div class="photo-frame">
                 <img src="photography_web/muurger/muurger_02.webp" alt="Muurger 27" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">27</div>
         </div>
-        <div class="photo-card" data-index="27" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 28">
+        <div class="photo-card" data-index="27" data-slot="27" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 28">
             <div class="photo-frame">
                 <img src="photography_web/muurger/muurger_03.webp" alt="Muurger 28" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">28</div>
         </div>
-        <div class="photo-card" data-index="28" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 29">
+        <div class="photo-card" data-index="28" data-slot="28" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 29">
             <div class="photo-frame">
                 <img src="photography_web/muurger/muurger_04.webp" alt="Muurger 29" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">29</div>
         </div>
-        <div class="photo-card" data-index="29" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 30">
+        <div class="photo-card" data-index="29" data-slot="29" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 30">
             <div class="photo-frame">
                 <img src="photography_web/muurger/muurger_05.webp" alt="Muurger 30" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">30</div>
         </div>
-        <div class="photo-card" data-index="30" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 31">
+        <div class="photo-card" data-index="30" data-slot="30" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 31">
             <div class="photo-frame">
                 <img src="photography_web/muurger/muurger_06.webp" alt="Muurger 31" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">31</div>
         </div>
-        <div class="photo-card" data-index="31" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 32">
+        <div class="photo-card" data-index="31" data-slot="31" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 32">
             <div class="photo-frame">
                 <img src="photography_web/muurger/muurger_07.webp" alt="Muurger 32" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">32</div>
         </div>
-        <div class="photo-card" data-index="32" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 33">
+        <div class="photo-card" data-index="32" data-slot="32" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 33">
             <div class="photo-frame">
                 <img src="photography_web/muurger/muurger_08.webp" alt="Muurger 33" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">33</div>
         </div>
-        <div class="photo-card" data-index="33" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 34">
+        <div class="photo-card" data-index="33" data-slot="33" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 34">
             <div class="photo-frame">
                 <img src="photography_web/muurger/muurger_09.webp" alt="Muurger 34" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">34</div>
         </div>
-        <div class="photo-card" data-index="34" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 35">
+        <div class="photo-card" data-index="34" data-slot="34" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 35">
             <div class="photo-frame">
                 <img src="photography_web/muurger/muurger_10.webp" alt="Muurger 35" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">35</div>
         </div>
-        <div class="photo-card" data-index="35" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 36">
+        <div class="photo-card" data-index="35" data-slot="35" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 36">
             <div class="photo-frame">
                 <img src="photography_web/muurger/muurger_11.webp" alt="Muurger 36" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">36</div>
         </div>
-        <div class="photo-card" data-index="36" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 37">
+        <div class="photo-card" data-index="36" data-slot="36" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 37">
             <div class="photo-frame">
                 <img src="photography_web/muurger/muurger_12.webp" alt="Muurger 37" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">37</div>
         </div>
-        <div class="photo-card" data-index="37" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 38">
+        <div class="photo-card" data-index="37" data-slot="37" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 38">
             <div class="photo-frame">
                 <img src="photography_web/muurger/muurger_13.webp" alt="Muurger 38" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">38</div>
         </div>
-        <div class="photo-card" data-index="38" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 39">
+        <div class="photo-card" data-index="38" data-slot="38" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 39">
             <div class="photo-frame">
                 <img src="photography_web/muurger/muurger_14.webp" alt="Muurger 39" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">39</div>
         </div>
-        <div class="photo-card" data-index="39" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 40">
+        <div class="photo-card" data-index="39" data-slot="39" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 40">
             <div class="photo-frame">
                 <img src="photography_web/jhanaloft/jhanaloft_01.webp" alt="Jhana Loft 40" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">40</div>
         </div>
-        <div class="photo-card" data-index="40" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 41">
+        <div class="photo-card" data-index="40" data-slot="40" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 41">
             <div class="photo-frame">
                 <img src="photography_web/jhanaloft/jhanaloft_02.webp" alt="Jhana Loft 41" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">41</div>
         </div>
-        <div class="photo-card" data-index="41" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 42">
+        <div class="photo-card" data-index="41" data-slot="41" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 42">
             <div class="photo-frame">
                 <img src="photography_web/jhanaloft/jhanaloft_03.webp" alt="Jhana Loft 42" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">42</div>
         </div>
-        <div class="photo-card" data-index="42" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 43">
+        <div class="photo-card" data-index="42" data-slot="42" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 43">
             <div class="photo-frame">
                 <img src="photography_web/jhanaloft/jhanaloft_04.webp" alt="Jhana Loft 43" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">43</div>
         </div>
-        <div class="photo-card" data-index="43" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 44">
+        <div class="photo-card" data-index="43" data-slot="43" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 44">
             <div class="photo-frame">
                 <img src="photography_web/jhanaloft/jhanaloft_05.webp" alt="Jhana Loft 44" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">44</div>
         </div>
-        <div class="photo-card" data-index="44" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 45">
+        <div class="photo-card" data-index="44" data-slot="44" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 45">
             <div class="photo-frame">
                 <img src="photography_web/jhanaloft/jhanaloft_06.webp" alt="Jhana Loft 45" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">45</div>
         </div>
-        <div class="photo-card" data-index="45" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 46">
+        <div class="photo-card" data-index="45" data-slot="45" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 46">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_volt/soulstice_volt_01.webp" alt="Soulstice — Volt 46" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">46</div>
         </div>
-        <div class="photo-card" data-index="46" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 47">
+        <div class="photo-card" data-index="46" data-slot="46" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 47">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_volt/soulstice_volt_02.webp" alt="Soulstice — Volt 47" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">47</div>
         </div>
-        <div class="photo-card" data-index="47" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 48">
+        <div class="photo-card" data-index="47" data-slot="47" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 48">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_volt/soulstice_volt_03.webp" alt="Soulstice — Volt 48" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">48</div>
         </div>
-        <div class="photo-card" data-index="48" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 49">
+        <div class="photo-card" data-index="48" data-slot="48" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 49">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_volt/soulstice_volt_04.webp" alt="Soulstice — Volt 49" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">49</div>
         </div>
-        <div class="photo-card" data-index="49" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 50">
+        <div class="photo-card" data-index="49" data-slot="49" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 50">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_volt/soulstice_volt_05.webp" alt="Soulstice — Volt 50" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">50</div>
         </div>
-        <div class="photo-card" data-index="50" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 51">
+        <div class="photo-card" data-index="50" data-slot="50" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 51">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_volt/soulstice_volt_06.webp" alt="Soulstice — Volt 51" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">51</div>
         </div>
-        <div class="photo-card" data-index="51" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 52">
+        <div class="photo-card" data-index="51" data-slot="51" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 52">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_volt/soulstice_volt_07.webp" alt="Soulstice — Volt 52" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">52</div>
         </div>
-        <div class="photo-card" data-index="52" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 53">
+        <div class="photo-card" data-index="52" data-slot="52" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 53">
             <div class="photo-frame">
                 <img src="photography_web/soulstice_volt/soulstice_volt_08.webp" alt="Soulstice — Volt 53" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">53</div>
         </div>
-        <div class="photo-card" data-index="53" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 54">
+        <div class="photo-card" data-index="53" data-slot="53" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 54">
             <div class="photo-frame">
                 <img src="photography_web/sand2sand/sand2sand_01.webp" alt="Sand2Sand 54" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">54</div>
         </div>
-        <div class="photo-card" data-index="54" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 55">
+        <div class="photo-card" data-index="54" data-slot="54" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 55">
+            <div class="photo-frame">
+                <img src="photography_web/sand2sand/sand2sand_02.webp" alt="Sand2Sand 55" loading="eager" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">55</div>
+        </div>
+        <div class="photo-card" data-index="55" data-slot="55" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 56">
+            <div class="photo-frame">
+                <img src="photography_web/sand2sand/sand2sand_03.webp" alt="Sand2Sand 56" loading="eager" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">56</div>
+        </div>
+        <div class="photo-card" data-index="56" data-slot="56" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 57">
+            <div class="photo-frame">
+                <img src="photography_web/sand2sand/sand2sand_04.webp" alt="Sand2Sand 57" loading="eager" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">57</div>
+        </div>
+        <div class="photo-card" data-index="57" data-slot="57" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 58">
+            <div class="photo-frame">
+                <img src="photography_web/sand2sand/sand2sand_05.webp" alt="Sand2Sand 58" loading="eager" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">58</div>
+        </div>
+        <div class="photo-card" data-index="58" data-slot="58" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 59">
+            <div class="photo-frame">
+                <img src="photography_web/sand2sand/sand2sand_06.webp" alt="Sand2Sand 59" loading="eager" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">59</div>
+        </div>
+        <div class="photo-card is-active" data-index="0" data-slot="59" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 01">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_01.webp" alt="Tursport 01" loading="eager" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">01</div>
+        </div>
+        <div class="photo-card" data-index="1" data-slot="60" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 02">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_02.webp" alt="Tursport 02" loading="eager" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">02</div>
+        </div>
+        <div class="photo-card" data-index="2" data-slot="61" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 03">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_03.webp" alt="Tursport 03" loading="eager" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">03</div>
+        </div>
+        <div class="photo-card" data-index="3" data-slot="62" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 04">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_04.webp" alt="Tursport 04" loading="eager" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">04</div>
+        </div>
+        <div class="photo-card" data-index="4" data-slot="63" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 05">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_05.webp" alt="Tursport 05" loading="eager" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">05</div>
+        </div>
+        <div class="photo-card" data-index="5" data-slot="64" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 06">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_06.webp" alt="Tursport 06" loading="eager" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">06</div>
+        </div>
+        <div class="photo-card" data-index="6" data-slot="65" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 07">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_07.webp" alt="Tursport 07" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">07</div>
+        </div>
+        <div class="photo-card" data-index="7" data-slot="66" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 08">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_08.webp" alt="Tursport 08" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">08</div>
+        </div>
+        <div class="photo-card" data-index="8" data-slot="67" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 09">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_09.webp" alt="Tursport 09" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">09</div>
+        </div>
+        <div class="photo-card" data-index="9" data-slot="68" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 10">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_10.webp" alt="Tursport 10" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">10</div>
+        </div>
+        <div class="photo-card" data-index="10" data-slot="69" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 11">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_11.webp" alt="Tursport 11" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">11</div>
+        </div>
+        <div class="photo-card" data-index="11" data-slot="70" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 12">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_01.webp" alt="Soulstice — Parco delle Memorie Industriali 12" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">12</div>
+        </div>
+        <div class="photo-card" data-index="12" data-slot="71" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 13">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_02.webp" alt="Soulstice — Parco delle Memorie Industriali 13" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">13</div>
+        </div>
+        <div class="photo-card" data-index="13" data-slot="72" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 14">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_03.webp" alt="Soulstice — Parco delle Memorie Industriali 14" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">14</div>
+        </div>
+        <div class="photo-card" data-index="14" data-slot="73" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 15">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_04.webp" alt="Soulstice — Parco delle Memorie Industriali 15" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">15</div>
+        </div>
+        <div class="photo-card" data-index="15" data-slot="74" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 16">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_05.webp" alt="Soulstice — Parco delle Memorie Industriali 16" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">16</div>
+        </div>
+        <div class="photo-card" data-index="16" data-slot="75" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 17">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_06.webp" alt="Soulstice — Parco delle Memorie Industriali 17" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">17</div>
+        </div>
+        <div class="photo-card" data-index="17" data-slot="76" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 18">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_07.webp" alt="Soulstice — Parco delle Memorie Industriali 18" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">18</div>
+        </div>
+        <div class="photo-card" data-index="18" data-slot="77" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 19">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_08.webp" alt="Soulstice — Parco delle Memorie Industriali 19" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">19</div>
+        </div>
+        <div class="photo-card" data-index="19" data-slot="78" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 20">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_09.webp" alt="Soulstice — Parco delle Memorie Industriali 20" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">20</div>
+        </div>
+        <div class="photo-card" data-index="20" data-slot="79" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 21">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_10.webp" alt="Soulstice — Parco delle Memorie Industriali 21" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">21</div>
+        </div>
+        <div class="photo-card" data-index="21" data-slot="80" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 22">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_11.webp" alt="Soulstice — Parco delle Memorie Industriali 22" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">22</div>
+        </div>
+        <div class="photo-card" data-index="22" data-slot="81" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 23">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_12.webp" alt="Soulstice — Parco delle Memorie Industriali 23" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">23</div>
+        </div>
+        <div class="photo-card" data-index="23" data-slot="82" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 24">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_13.webp" alt="Soulstice — Parco delle Memorie Industriali 24" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">24</div>
+        </div>
+        <div class="photo-card" data-index="24" data-slot="83" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 25">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_14.webp" alt="Soulstice — Parco delle Memorie Industriali 25" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">25</div>
+        </div>
+        <div class="photo-card" data-index="25" data-slot="84" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 26">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_01.webp" alt="Muurger 26" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">26</div>
+        </div>
+        <div class="photo-card" data-index="26" data-slot="85" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 27">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_02.webp" alt="Muurger 27" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">27</div>
+        </div>
+        <div class="photo-card" data-index="27" data-slot="86" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 28">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_03.webp" alt="Muurger 28" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">28</div>
+        </div>
+        <div class="photo-card" data-index="28" data-slot="87" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 29">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_04.webp" alt="Muurger 29" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">29</div>
+        </div>
+        <div class="photo-card" data-index="29" data-slot="88" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 30">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_05.webp" alt="Muurger 30" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">30</div>
+        </div>
+        <div class="photo-card" data-index="30" data-slot="89" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 31">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_06.webp" alt="Muurger 31" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">31</div>
+        </div>
+        <div class="photo-card" data-index="31" data-slot="90" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 32">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_07.webp" alt="Muurger 32" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">32</div>
+        </div>
+        <div class="photo-card" data-index="32" data-slot="91" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 33">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_08.webp" alt="Muurger 33" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">33</div>
+        </div>
+        <div class="photo-card" data-index="33" data-slot="92" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 34">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_09.webp" alt="Muurger 34" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">34</div>
+        </div>
+        <div class="photo-card" data-index="34" data-slot="93" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 35">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_10.webp" alt="Muurger 35" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">35</div>
+        </div>
+        <div class="photo-card" data-index="35" data-slot="94" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 36">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_11.webp" alt="Muurger 36" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">36</div>
+        </div>
+        <div class="photo-card" data-index="36" data-slot="95" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 37">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_12.webp" alt="Muurger 37" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">37</div>
+        </div>
+        <div class="photo-card" data-index="37" data-slot="96" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 38">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_13.webp" alt="Muurger 38" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">38</div>
+        </div>
+        <div class="photo-card" data-index="38" data-slot="97" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 39">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_14.webp" alt="Muurger 39" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">39</div>
+        </div>
+        <div class="photo-card" data-index="39" data-slot="98" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 40">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_01.webp" alt="Jhana Loft 40" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">40</div>
+        </div>
+        <div class="photo-card" data-index="40" data-slot="99" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 41">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_02.webp" alt="Jhana Loft 41" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">41</div>
+        </div>
+        <div class="photo-card" data-index="41" data-slot="100" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 42">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_03.webp" alt="Jhana Loft 42" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">42</div>
+        </div>
+        <div class="photo-card" data-index="42" data-slot="101" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 43">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_04.webp" alt="Jhana Loft 43" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">43</div>
+        </div>
+        <div class="photo-card" data-index="43" data-slot="102" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 44">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_05.webp" alt="Jhana Loft 44" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">44</div>
+        </div>
+        <div class="photo-card" data-index="44" data-slot="103" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 45">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_06.webp" alt="Jhana Loft 45" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">45</div>
+        </div>
+        <div class="photo-card" data-index="45" data-slot="104" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 46">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_01.webp" alt="Soulstice — Volt 46" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">46</div>
+        </div>
+        <div class="photo-card" data-index="46" data-slot="105" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 47">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_02.webp" alt="Soulstice — Volt 47" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">47</div>
+        </div>
+        <div class="photo-card" data-index="47" data-slot="106" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 48">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_03.webp" alt="Soulstice — Volt 48" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">48</div>
+        </div>
+        <div class="photo-card" data-index="48" data-slot="107" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 49">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_04.webp" alt="Soulstice — Volt 49" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">49</div>
+        </div>
+        <div class="photo-card" data-index="49" data-slot="108" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 50">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_05.webp" alt="Soulstice — Volt 50" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">50</div>
+        </div>
+        <div class="photo-card" data-index="50" data-slot="109" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 51">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_06.webp" alt="Soulstice — Volt 51" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">51</div>
+        </div>
+        <div class="photo-card" data-index="51" data-slot="110" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 52">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_07.webp" alt="Soulstice — Volt 52" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">52</div>
+        </div>
+        <div class="photo-card" data-index="52" data-slot="111" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 53">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_08.webp" alt="Soulstice — Volt 53" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">53</div>
+        </div>
+        <div class="photo-card" data-index="53" data-slot="112" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 54">
+            <div class="photo-frame">
+                <img src="photography_web/sand2sand/sand2sand_01.webp" alt="Sand2Sand 54" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">54</div>
+        </div>
+        <div class="photo-card" data-index="54" data-slot="113" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 55">
             <div class="photo-frame">
                 <img src="photography_web/sand2sand/sand2sand_02.webp" alt="Sand2Sand 55" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">55</div>
         </div>
-        <div class="photo-card" data-index="55" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 56">
+        <div class="photo-card" data-index="55" data-slot="114" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 56">
             <div class="photo-frame">
                 <img src="photography_web/sand2sand/sand2sand_03.webp" alt="Sand2Sand 56" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">56</div>
         </div>
-        <div class="photo-card" data-index="56" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 57">
+        <div class="photo-card" data-index="56" data-slot="115" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 57">
             <div class="photo-frame">
                 <img src="photography_web/sand2sand/sand2sand_04.webp" alt="Sand2Sand 57" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">57</div>
         </div>
-        <div class="photo-card" data-index="57" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 58">
+        <div class="photo-card" data-index="57" data-slot="116" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 58">
             <div class="photo-frame">
                 <img src="photography_web/sand2sand/sand2sand_05.webp" alt="Sand2Sand 58" loading="lazy" decoding="async" draggable="false">
             </div>
             <div class="photo-caption">58</div>
         </div>
-        <div class="photo-card" data-index="58" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 59">
+        <div class="photo-card" data-index="58" data-slot="117" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 59">
+            <div class="photo-frame">
+                <img src="photography_web/sand2sand/sand2sand_06.webp" alt="Sand2Sand 59" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">59</div>
+        </div>
+        <div class="photo-card" data-index="0" data-slot="118" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 01">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_01.webp" alt="Tursport 01" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">01</div>
+        </div>
+        <div class="photo-card" data-index="1" data-slot="119" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 02">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_02.webp" alt="Tursport 02" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">02</div>
+        </div>
+        <div class="photo-card" data-index="2" data-slot="120" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 03">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_03.webp" alt="Tursport 03" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">03</div>
+        </div>
+        <div class="photo-card" data-index="3" data-slot="121" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 04">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_04.webp" alt="Tursport 04" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">04</div>
+        </div>
+        <div class="photo-card" data-index="4" data-slot="122" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 05">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_05.webp" alt="Tursport 05" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">05</div>
+        </div>
+        <div class="photo-card" data-index="5" data-slot="123" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 06">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_06.webp" alt="Tursport 06" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">06</div>
+        </div>
+        <div class="photo-card" data-index="6" data-slot="124" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 07">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_07.webp" alt="Tursport 07" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">07</div>
+        </div>
+        <div class="photo-card" data-index="7" data-slot="125" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 08">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_08.webp" alt="Tursport 08" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">08</div>
+        </div>
+        <div class="photo-card" data-index="8" data-slot="126" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 09">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_09.webp" alt="Tursport 09" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">09</div>
+        </div>
+        <div class="photo-card" data-index="9" data-slot="127" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 10">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_10.webp" alt="Tursport 10" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">10</div>
+        </div>
+        <div class="photo-card" data-index="10" data-slot="128" data-project="Tursport" role="button" tabindex="0" aria-label="Tursport — Photo 11">
+            <div class="photo-frame">
+                <img src="photography_web/tursport/tursport_11.webp" alt="Tursport 11" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">11</div>
+        </div>
+        <div class="photo-card" data-index="11" data-slot="129" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 12">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_01.webp" alt="Soulstice — Parco delle Memorie Industriali 12" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">12</div>
+        </div>
+        <div class="photo-card" data-index="12" data-slot="130" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 13">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_02.webp" alt="Soulstice — Parco delle Memorie Industriali 13" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">13</div>
+        </div>
+        <div class="photo-card" data-index="13" data-slot="131" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 14">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_03.webp" alt="Soulstice — Parco delle Memorie Industriali 14" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">14</div>
+        </div>
+        <div class="photo-card" data-index="14" data-slot="132" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 15">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_04.webp" alt="Soulstice — Parco delle Memorie Industriali 15" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">15</div>
+        </div>
+        <div class="photo-card" data-index="15" data-slot="133" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 16">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_05.webp" alt="Soulstice — Parco delle Memorie Industriali 16" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">16</div>
+        </div>
+        <div class="photo-card" data-index="16" data-slot="134" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 17">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_06.webp" alt="Soulstice — Parco delle Memorie Industriali 17" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">17</div>
+        </div>
+        <div class="photo-card" data-index="17" data-slot="135" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 18">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_07.webp" alt="Soulstice — Parco delle Memorie Industriali 18" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">18</div>
+        </div>
+        <div class="photo-card" data-index="18" data-slot="136" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 19">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_08.webp" alt="Soulstice — Parco delle Memorie Industriali 19" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">19</div>
+        </div>
+        <div class="photo-card" data-index="19" data-slot="137" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 20">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_09.webp" alt="Soulstice — Parco delle Memorie Industriali 20" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">20</div>
+        </div>
+        <div class="photo-card" data-index="20" data-slot="138" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 21">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_10.webp" alt="Soulstice — Parco delle Memorie Industriali 21" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">21</div>
+        </div>
+        <div class="photo-card" data-index="21" data-slot="139" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 22">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_11.webp" alt="Soulstice — Parco delle Memorie Industriali 22" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">22</div>
+        </div>
+        <div class="photo-card" data-index="22" data-slot="140" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 23">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_12.webp" alt="Soulstice — Parco delle Memorie Industriali 23" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">23</div>
+        </div>
+        <div class="photo-card" data-index="23" data-slot="141" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 24">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_13.webp" alt="Soulstice — Parco delle Memorie Industriali 24" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">24</div>
+        </div>
+        <div class="photo-card" data-index="24" data-slot="142" data-project="Soulstice — Parco delle Memorie Industriali" role="button" tabindex="0" aria-label="Soulstice — Parco delle Memorie Industriali — Photo 25">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_parco/soulstice_parco_14.webp" alt="Soulstice — Parco delle Memorie Industriali 25" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">25</div>
+        </div>
+        <div class="photo-card" data-index="25" data-slot="143" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 26">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_01.webp" alt="Muurger 26" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">26</div>
+        </div>
+        <div class="photo-card" data-index="26" data-slot="144" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 27">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_02.webp" alt="Muurger 27" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">27</div>
+        </div>
+        <div class="photo-card" data-index="27" data-slot="145" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 28">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_03.webp" alt="Muurger 28" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">28</div>
+        </div>
+        <div class="photo-card" data-index="28" data-slot="146" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 29">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_04.webp" alt="Muurger 29" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">29</div>
+        </div>
+        <div class="photo-card" data-index="29" data-slot="147" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 30">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_05.webp" alt="Muurger 30" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">30</div>
+        </div>
+        <div class="photo-card" data-index="30" data-slot="148" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 31">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_06.webp" alt="Muurger 31" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">31</div>
+        </div>
+        <div class="photo-card" data-index="31" data-slot="149" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 32">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_07.webp" alt="Muurger 32" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">32</div>
+        </div>
+        <div class="photo-card" data-index="32" data-slot="150" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 33">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_08.webp" alt="Muurger 33" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">33</div>
+        </div>
+        <div class="photo-card" data-index="33" data-slot="151" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 34">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_09.webp" alt="Muurger 34" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">34</div>
+        </div>
+        <div class="photo-card" data-index="34" data-slot="152" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 35">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_10.webp" alt="Muurger 35" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">35</div>
+        </div>
+        <div class="photo-card" data-index="35" data-slot="153" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 36">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_11.webp" alt="Muurger 36" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">36</div>
+        </div>
+        <div class="photo-card" data-index="36" data-slot="154" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 37">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_12.webp" alt="Muurger 37" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">37</div>
+        </div>
+        <div class="photo-card" data-index="37" data-slot="155" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 38">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_13.webp" alt="Muurger 38" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">38</div>
+        </div>
+        <div class="photo-card" data-index="38" data-slot="156" data-project="Muurger" role="button" tabindex="0" aria-label="Muurger — Photo 39">
+            <div class="photo-frame">
+                <img src="photography_web/muurger/muurger_14.webp" alt="Muurger 39" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">39</div>
+        </div>
+        <div class="photo-card" data-index="39" data-slot="157" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 40">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_01.webp" alt="Jhana Loft 40" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">40</div>
+        </div>
+        <div class="photo-card" data-index="40" data-slot="158" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 41">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_02.webp" alt="Jhana Loft 41" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">41</div>
+        </div>
+        <div class="photo-card" data-index="41" data-slot="159" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 42">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_03.webp" alt="Jhana Loft 42" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">42</div>
+        </div>
+        <div class="photo-card" data-index="42" data-slot="160" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 43">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_04.webp" alt="Jhana Loft 43" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">43</div>
+        </div>
+        <div class="photo-card" data-index="43" data-slot="161" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 44">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_05.webp" alt="Jhana Loft 44" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">44</div>
+        </div>
+        <div class="photo-card" data-index="44" data-slot="162" data-project="Jhana Loft" role="button" tabindex="0" aria-label="Jhana Loft — Photo 45">
+            <div class="photo-frame">
+                <img src="photography_web/jhanaloft/jhanaloft_06.webp" alt="Jhana Loft 45" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">45</div>
+        </div>
+        <div class="photo-card" data-index="45" data-slot="163" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 46">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_01.webp" alt="Soulstice — Volt 46" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">46</div>
+        </div>
+        <div class="photo-card" data-index="46" data-slot="164" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 47">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_02.webp" alt="Soulstice — Volt 47" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">47</div>
+        </div>
+        <div class="photo-card" data-index="47" data-slot="165" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 48">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_03.webp" alt="Soulstice — Volt 48" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">48</div>
+        </div>
+        <div class="photo-card" data-index="48" data-slot="166" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 49">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_04.webp" alt="Soulstice — Volt 49" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">49</div>
+        </div>
+        <div class="photo-card" data-index="49" data-slot="167" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 50">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_05.webp" alt="Soulstice — Volt 50" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">50</div>
+        </div>
+        <div class="photo-card" data-index="50" data-slot="168" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 51">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_06.webp" alt="Soulstice — Volt 51" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">51</div>
+        </div>
+        <div class="photo-card" data-index="51" data-slot="169" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 52">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_07.webp" alt="Soulstice — Volt 52" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">52</div>
+        </div>
+        <div class="photo-card" data-index="52" data-slot="170" data-project="Soulstice — Volt" role="button" tabindex="0" aria-label="Soulstice — Volt — Photo 53">
+            <div class="photo-frame">
+                <img src="photography_web/soulstice_volt/soulstice_volt_08.webp" alt="Soulstice — Volt 53" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">53</div>
+        </div>
+        <div class="photo-card" data-index="53" data-slot="171" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 54">
+            <div class="photo-frame">
+                <img src="photography_web/sand2sand/sand2sand_01.webp" alt="Sand2Sand 54" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">54</div>
+        </div>
+        <div class="photo-card" data-index="54" data-slot="172" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 55">
+            <div class="photo-frame">
+                <img src="photography_web/sand2sand/sand2sand_02.webp" alt="Sand2Sand 55" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">55</div>
+        </div>
+        <div class="photo-card" data-index="55" data-slot="173" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 56">
+            <div class="photo-frame">
+                <img src="photography_web/sand2sand/sand2sand_03.webp" alt="Sand2Sand 56" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">56</div>
+        </div>
+        <div class="photo-card" data-index="56" data-slot="174" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 57">
+            <div class="photo-frame">
+                <img src="photography_web/sand2sand/sand2sand_04.webp" alt="Sand2Sand 57" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">57</div>
+        </div>
+        <div class="photo-card" data-index="57" data-slot="175" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 58">
+            <div class="photo-frame">
+                <img src="photography_web/sand2sand/sand2sand_05.webp" alt="Sand2Sand 58" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="photo-caption">58</div>
+        </div>
+        <div class="photo-card" data-index="58" data-slot="176" data-project="Sand2Sand" role="button" tabindex="0" aria-label="Sand2Sand — Photo 59">
             <div class="photo-frame">
                 <img src="photography_web/sand2sand/sand2sand_06.webp" alt="Sand2Sand 59" loading="lazy" decoding="async" draggable="false">
             </div>
@@ -945,78 +1649,73 @@ const track = document.getElementById('photoTrack');
 const cards = Array.from(document.querySelectorAll('.photo-card'));
 const galleryCounter = document.getElementById('galleryCounter');
 
-let activeIndex = 0;
+// activeSlot tracks the currently centered card across all 3 clones (starts at middle copy index 0)
+let activeSlot = totalPhotos;
+let activePhotoIndex = 0;
 
 function isMobileMode() {
   return window.innerWidth <= 900;
 }
 
 // =========================================================================
-// 1. ENTRANCE ANIMATION (Slide from right on Desktop / Fade up on Mobile)
-// =========================================================================
-let initialStaggerCount = 0;
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting && !entry.target.classList.contains('in-view')) {
-      const card = entry.target;
-      const delay = initialStaggerCount < 8 ? initialStaggerCount * 60 : 25;
-      initialStaggerCount++;
-      setTimeout(() => {
-        card.classList.add('in-view');
-      }, delay);
-      observer.unobserve(card);
-    }
-  });
-}, {
-  root: isMobileMode() ? null : track,
-  rootMargin: isMobileMode() ? '80px 0px 80px 0px' : '0px 100px 0px 100px',
-  threshold: 0.05
-});
-
-cards.forEach((card) => observer.observe(card));
-
-// =========================================================================
-// 2. FLUID INERTIAL SCROLL + MAGNETIC CENTER SNAP (Desktop) & VERTICAL CENTER (Mobile)
+// 1. INFINITE SEAMLESS WHEEL (Desktop Horizontal + Mobile Vertical)
 // =========================================================================
 let targetScrollLeft = 0;
 let currentScrollLeft = 0;
 let lerpRaf = null;
 let snapTimer = null;
+let setSpanX = 0;
+let setSpanY = 0;
 
-function setActiveCard(idx) {
-  activeIndex = Math.max(0, Math.min(totalPhotos - 1, idx));
-  for (let i = 0; i < cards.length; i++) {
-    cards[i].classList.toggle('is-active', i === activeIndex);
+function measureSpans() {
+  if (!isMobileMode()) {
+    setSpanX = cards[totalPhotos].offsetLeft - cards[0].offsetLeft;
+  } else {
+    setSpanY = cards[totalPhotos].offsetTop - cards[0].offsetTop;
   }
-  galleryCounter.textContent = PHOTOS[activeIndex].num + ' / ' + totalStr;
 }
 
-function getCardCenterScrollLeft(idx) {
-  const clamped = Math.max(0, Math.min(totalPhotos - 1, idx));
-  const card = cards[clamped];
+function setActiveSlot(slot) {
+  const safeSlot = Math.max(0, Math.min(cards.length - 1, slot));
+  activeSlot = safeSlot;
+  activePhotoIndex = safeSlot % totalPhotos;
+
+  for (let i = 0; i < cards.length; i++) {
+    cards[i].classList.toggle('is-active', i === safeSlot);
+  }
+  galleryCounter.textContent = PHOTOS[activePhotoIndex].num + ' / ' + totalStr;
+}
+
+function getSlotCenterScrollLeft(slot) {
+  const card = cards[slot];
   if (!card) return 0;
-  return Math.max(0, card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2);
+  return card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
 }
 
-function getClosestCardIndexAt(scrollPos) {
+function getSlotCenterScrollTop(slot) {
+  const card = cards[slot];
+  if (!card) return 0;
+  return card.offsetTop - (window.innerHeight - card.offsetHeight) / 2;
+}
+
+function getClosestSlotAtX(scrollPos) {
   const trackCenter = scrollPos + track.clientWidth / 2;
-  let closestIdx = 0;
+  let closest = activeSlot;
   let minDist = Infinity;
   for (let i = 0; i < cards.length; i++) {
     const cardCenter = cards[i].offsetLeft + cards[i].offsetWidth / 2;
     const dist = Math.abs(cardCenter - trackCenter);
     if (dist < minDist) {
       minDist = dist;
-      closestIdx = i;
+      closest = i;
     }
   }
-  return closestIdx;
+  return closest;
 }
 
-function getClosestMobileCardIndex() {
+function getClosestSlotAtY() {
   const viewCenterY = window.innerHeight / 2;
-  let closestIdx = 0;
+  let closest = activeSlot;
   let minDist = Infinity;
   for (let i = 0; i < cards.length; i++) {
     const r = cards[i].getBoundingClientRect();
@@ -1024,24 +1723,44 @@ function getClosestMobileCardIndex() {
     const dist = Math.abs(cardCenterY - viewCenterY);
     if (dist < minDist) {
       minDist = dist;
-      closestIdx = i;
+      closest = i;
     }
   }
-  return closestIdx;
+  return closest;
+}
+
+// Invisibly wrap horizontal scroll into the middle set whenever leaving [0.5*span, 1.5*span]
+function normalizeHorizontalWrap() {
+  if (!setSpanX) measureSpans();
+  if (!setSpanX) return;
+
+  if (currentScrollLeft < setSpanX * 0.5) {
+    currentScrollLeft += setSpanX;
+    targetScrollLeft += setSpanX;
+    dragStartScrollLeft += setSpanX;
+    track.scrollLeft = currentScrollLeft;
+  } else if (currentScrollLeft >= setSpanX * 1.5) {
+    currentScrollLeft -= setSpanX;
+    targetScrollLeft -= setSpanX;
+    dragStartScrollLeft -= setSpanX;
+    track.scrollLeft = currentScrollLeft;
+  }
 }
 
 function runScrollLerp() {
   const diff = targetScrollLeft - currentScrollLeft;
   if (Math.abs(diff) < 0.4) {
     currentScrollLeft = targetScrollLeft;
+    normalizeHorizontalWrap();
     track.scrollLeft = currentScrollLeft;
-    setActiveCard(getClosestCardIndexAt(currentScrollLeft));
+    setActiveSlot(getClosestSlotAtX(currentScrollLeft));
     lerpRaf = null;
     return;
   }
   currentScrollLeft += diff * 0.14;
+  normalizeHorizontalWrap();
   track.scrollLeft = currentScrollLeft;
-  setActiveCard(getClosestCardIndexAt(currentScrollLeft));
+  setActiveSlot(getClosestSlotAtX(currentScrollLeft));
   lerpRaf = requestAnimationFrame(runScrollLerp);
 }
 
@@ -1052,12 +1771,16 @@ function startScrollLerp() {
   }
 }
 
-function scrollToCard(idx, smooth = true) {
-  const clamped = Math.max(0, Math.min(totalPhotos - 1, idx));
-  setActiveCard(clamped);
-  if (isMobileMode()) return;
-  const dest = getCardCenterScrollLeft(clamped);
+function scrollToSlot(slot, smooth = true) {
+  if (isMobileMode()) {
+    const targetY = getSlotCenterScrollTop(slot);
+    setActiveSlot(slot);
+    window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'auto' });
+    return;
+  }
+  const dest = getSlotCenterScrollLeft(slot);
   targetScrollLeft = dest;
+  setActiveSlot(slot);
   if (smooth) {
     startScrollLerp();
   } else {
@@ -1071,24 +1794,32 @@ function scheduleMagneticSnap(delay = 140) {
   clearTimeout(snapTimer);
   snapTimer = setTimeout(() => {
     if (isPointerDown || isMobileMode()) return;
-    const nearest = getClosestCardIndexAt(targetScrollLeft);
-    scrollToCard(nearest, true);
+    const nearest = getClosestSlotAtX(targetScrollLeft);
+    scrollToSlot(nearest, true);
   }, delay);
 }
 
-// Keep active card synced on mobile vertical scroll
+// Mobile vertical infinite loop + center active opacity
 let mobileScrollRaf = null;
 window.addEventListener('scroll', () => {
-  if (!isMobileMode()) return;
+  if (!isMobileMode() || lightbox.classList.contains('open')) return;
   if (!mobileScrollRaf) {
     mobileScrollRaf = requestAnimationFrame(() => {
       mobileScrollRaf = null;
-      setActiveCard(getClosestMobileCardIndex());
+      if (!setSpanY) measureSpans();
+      if (setSpanY > 0) {
+        if (window.scrollY < setSpanY * 0.45) {
+          window.scrollTo(0, window.scrollY + setSpanY);
+        } else if (window.scrollY >= setSpanY * 1.55) {
+          window.scrollTo(0, window.scrollY - setSpanY);
+        }
+      }
+      setActiveSlot(getClosestSlotAtY());
     });
   }
 }, { passive: true });
 
-// Fluid wheel scroll with gentle magnetic center snap when pausing
+// Desktop fluid infinite wheel scroll + magnetic center snap
 window.addEventListener('wheel', (e) => {
   if (isMobileMode() || lightbox.classList.contains('open')) return;
   e.preventDefault();
@@ -1096,19 +1827,17 @@ window.addEventListener('wheel', (e) => {
   const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
   if (Math.abs(delta) < 1) return;
 
-  const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
   if (!lerpRaf) {
     currentScrollLeft = track.scrollLeft;
     targetScrollLeft = track.scrollLeft;
   }
 
-  // Smooth proportional travel (1 mouse notch ~ 1 card step, trackpad glides smoothly)
-  targetScrollLeft = Math.max(0, Math.min(maxScroll, targetScrollLeft + delta * 1.45));
+  targetScrollLeft += delta * 1.45;
   startScrollLerp();
   scheduleMagneticSnap(150);
 }, { passive: false });
 
-// Mouse drag glides smoothly and magnetically centers on release
+// Desktop infinite mouse drag + magnetic center snap on release
 let isPointerDown = false;
 let hasDragged = false;
 let dragStartX = 0;
@@ -1135,12 +1864,11 @@ window.addEventListener('mousemove', (e) => {
   }
   if (hasDragged) {
     e.preventDefault();
-    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-    const nextPos = Math.max(0, Math.min(maxScroll, dragStartScrollLeft - dx * 1.3));
-    track.scrollLeft = nextPos;
-    currentScrollLeft = nextPos;
-    targetScrollLeft = nextPos;
-    setActiveCard(getClosestCardIndexAt(nextPos));
+    currentScrollLeft = dragStartScrollLeft - dx * 1.3;
+    targetScrollLeft = currentScrollLeft;
+    normalizeHorizontalWrap();
+    track.scrollLeft = currentScrollLeft;
+    setActiveSlot(getClosestSlotAtX(currentScrollLeft));
   }
 });
 
@@ -1149,23 +1877,34 @@ window.addEventListener('mouseup', () => {
   isPointerDown = false;
   track.classList.remove('dragging');
   if (hasDragged) {
-    scrollToCard(getClosestCardIndexAt(track.scrollLeft), true);
+    scrollToSlot(getClosestSlotAtX(track.scrollLeft), true);
     setTimeout(() => { hasDragged = false; }, 50);
   }
 });
 
+function initPosition() {
+  measureSpans();
+  const middleSlot = totalPhotos + activePhotoIndex;
+  scrollToSlot(middleSlot, false);
+  requestAnimationFrame(() => {
+    track.classList.add('ready');
+  });
+}
+
 window.addEventListener('resize', () => {
-  if (!isMobileMode()) {
-    scrollToCard(activeIndex, false);
-  }
+  measureSpans();
+  scrollToSlot(totalPhotos + activePhotoIndex, false);
 });
 
+window.addEventListener('DOMContentLoaded', initPosition);
 window.addEventListener('load', () => {
-  if (!isMobileMode()) scrollToCard(0, false);
+  measureSpans();
+  scrollToSlot(totalPhotos + activePhotoIndex, false);
+  track.classList.add('ready');
 });
 
 // =========================================================================
-// 3. FULLSCREEN LIGHTBOX + DIFFERENCE PREV / NEXT CURSOR
+// 2. FULLSCREEN LIGHTBOX + DIFFERENCE PREV / NEXT CURSOR
 // =========================================================================
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
@@ -1229,12 +1968,8 @@ function closeLightbox() {
   document.body.classList.remove('lightbox-open');
   lightboxCursor.classList.remove('visible');
 
-  if (isMobileMode()) {
-    const targetCard = cards[currentIndex];
-    if (targetCard) targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  } else {
-    scrollToCard(currentIndex, true);
-  }
+  // Center the infinite strip on the middle-copy slot for the viewed photo
+  scrollToSlot(totalPhotos + currentIndex, false);
 }
 
 function updateCursor(clientX, clientY) {
@@ -1315,7 +2050,7 @@ lightbox.addEventListener('touchend', (e) => {
   }
 });
 
-// Keyboard navigation: 1 step per arrow key
+// Keyboard navigation: continuous infinite stepping in same direction
 window.addEventListener('keydown', (e) => {
   if (lightbox.classList.contains('open')) {
     if (e.key === 'Escape') {
@@ -1328,10 +2063,10 @@ window.addEventListener('keydown', (e) => {
   } else if (!isMobileMode()) {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      scrollToCard(activeIndex + 1, true);
+      scrollToSlot(activeSlot + 1, true);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      scrollToCard(activeIndex - 1, true);
+      scrollToSlot(activeSlot - 1, true);
     }
   }
 });
