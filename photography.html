@@ -456,7 +456,7 @@
     }
   }
 
-  /* Mobile: Uniform Compact Vertical Scroll Grid */
+  /* Mobile: Single Vertical Column with Same Center-Focus Opacity Principle */
   @media screen and (max-width: 900px) {
     html, body {
       height: auto;
@@ -476,17 +476,18 @@
     }
     .photo-track {
       width: 100%;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: start;
-      gap: 20px 14px;
-      padding: 72px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      padding: calc(50dvh - 48vw) 16px calc(50dvh - 48vw);
       overflow: visible;
       scroll-snap-type: none;
       cursor: default;
     }
     .photo-card {
-      width: 100%;
+      width: 76vw;
+      max-width: 360px;
       scroll-snap-align: none;
       transform: translate3d(0, 28px, 0);
     }
@@ -494,10 +495,16 @@
       transform: translate3d(0, 0, 0);
     }
     .photo-frame img {
+      opacity: 0.48;
+    }
+    .photo-card.is-active .photo-frame img {
       opacity: 1;
     }
     .photo-caption {
-      color: rgba(0, 0, 0, 0.5);
+      color: rgba(0, 0, 0, 0.32);
+    }
+    .photo-card.is-active .photo-caption {
+      color: #000000;
     }
     .motel-minimal-footer {
       display: none !important;
@@ -1012,7 +1019,23 @@ function getClosestCardIndex() {
   return closestIdx;
 }
 
-// Keep active card synced whenever scroll moves (e.g. scrollbar, drag, momentum)
+function getClosestMobileCardIndex() {
+  const viewCenterY = window.innerHeight / 2;
+  let closestIdx = 0;
+  let minDist = Infinity;
+  for (let i = 0; i < cards.length; i++) {
+    const r = cards[i].getBoundingClientRect();
+    const cardCenterY = r.top + r.height / 2;
+    const dist = Math.abs(cardCenterY - viewCenterY);
+    if (dist < minDist) {
+      minDist = dist;
+      closestIdx = i;
+    }
+  }
+  return closestIdx;
+}
+
+// Keep active card synced whenever scroll moves (desktop horizontal + mobile vertical)
 let scrollSyncRaf = null;
 track.addEventListener('scroll', () => {
   if (isMobileMode() || isWheelStepping) return;
@@ -1020,6 +1043,17 @@ track.addEventListener('scroll', () => {
     scrollSyncRaf = requestAnimationFrame(() => {
       scrollSyncRaf = null;
       setActiveCard(getClosestCardIndex());
+    });
+  }
+}, { passive: true });
+
+let mobileScrollRaf = null;
+window.addEventListener('scroll', () => {
+  if (!isMobileMode()) return;
+  if (!mobileScrollRaf) {
+    mobileScrollRaf = requestAnimationFrame(() => {
+      mobileScrollRaf = null;
+      setActiveCard(getClosestMobileCardIndex());
     });
   }
 }, { passive: true });
